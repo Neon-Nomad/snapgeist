@@ -1,0 +1,86 @@
+<#
+Snapgeist restore-and-boot proof: boot the RESTORED disk in its own VirtualBox VM. NON-ELEVATED.
+
+Creates an owned VM (Snapgeist-BootProof-Restored-<id>) with the same settings as the source VM, attaches
+only restored.vhd, starts it headless and takes a screenshot every 15 s while Windows boots and signs in
+automatically. Then presses the ACPI power button and waits for a clean power-off (forced off after the
+grace period, recorded as such). The VM is unregistered afterwards; the disk and evidence are kept.
+
+    powershell -NoProfile -ExecutionPolicy Bypass -File scripts\bootproof\boot-restored-windows.ps1 -State <...\source-vm.json>
+
+A screenshot is not proof of boot by itself: script B checks Windows' own event log on the restored disk.
+#>
+[CmdletBinding()]
+param([Parameter(Mandatory)][string]$State, [ValidateRange(2, 30)][int]$ObserveMinutes = 8, [ValidateRange(1, 15)][int]$ShutdownMinutes = 5)
+$ErrorActionPreference = 'Stop'
+$VBox = 'C:\Program Files\Oracle\VirtualBox\VBoxManage.exe'
+Import-Module (Join-Path $PSScriptRoot 'BootProof.psm1') -Force
+. (Join-Path (Split-Path -Parent $PSScriptRoot) 'e2e-whole-disk-helpers.ps1')   # Invoke-NativeProcess
+
+function Invoke-VBox([string[]]$Arguments, [switch]$AllowFailure) {
+    $r = Invoke-NativeProcess $VBox $Arguments
+    if ($r.ExitCode -ne 0 -and -not $AllowFailure) { throw "VBoxManage $($Arguments[0]) failed ($($r.ExitCode)): $($r.StdErr.Trim())" }
+    $r
+}
+function Assert-OwnedVm([string]$Name) { if (-not (Test-BootProofVmName $Name)) { throw "SAFETY: refusing to act on a VM this script does not own: '$Name'" } }
+function Get-VmState([string]$Name) {
+    Assert-OwnedVm $Name
+    $line = ((Invoke-VBox @('showvminfo', $Name, '--machinereadable')).StdOut -split "`r?`n") | Where-Object { $_ -like 'VMState=*' }
+    ($line -replace '^VMState="?([^"]*)"?$', '$1')
+}
+
+$srcState = Get-Content -LiteralPath $State -Raw | ConvertFrom-Json
+$work = $srcState.WorkDir
+$proofPath = Join-Path $work 'proof-data.json'
+if (-not (Test-Path -LiteralPath $proofPath)) { throw "proof-data.json not found; run script A first ($proofPath)" }
+$proof = Get-Content -LiteralPath $proofPath -Raw | ConvertFrom-Json
+$restored = $proof.RestoredVhd
+if (-not (Test-Path -LiteralPath $restored)) { throw "Restored disk not found: $restored" }
+if (Test-Path -LiteralPath (Join-Path $work 'boot.json')) { throw 'This restored disk has already been booted (boot.json exists)' }
+if ((Get-VmState $srcState.VmName) -ne 'poweroff') { throw "Source VM $($srcState.VmName) must be powered off" }
+
+$vm = New-BootProofVmName 'Restored'
+$screens = Join-Path $work 'boot-screens'
+New-Item -ItemType Directory -Force -Path $screens | Out-Null
+$shots = New-Object Collections.Generic.List[string]
+$record = [ordered]@{ VmName = $vm; RestoredVhd = $restored }
+$registered = $false
+try {
+    Invoke-VBox @('createvm', '--name', $vm, '--ostype', 'Windows11_64', '--basefolder', (Join-Path $work 'vm'), '--register') | Out-Null; $registered = $true
+    Invoke-VBox @('modifyvm', $vm, '--firmware', 'efi', '--tpm-type', 'none', '--cpus', '1', '--memory', '6144', '--vram', '128',
+        '--graphicscontroller', 'vboxsvga', '--nic1', 'none', '--usb-ohci', 'off', '--usb-ehci', 'off', '--usb-xhci', 'off',
+        '--audio-enabled', 'off', '--clipboard-mode', 'disabled', '--drag-and-drop', 'disabled', '--vrde', 'off') | Out-Null
+    Invoke-VBox @('storagectl', $vm, '--name', 'SATA', '--add', 'sata', '--controller', 'IntelAhci', '--portcount', '2') | Out-Null
+    Invoke-VBox @('storageattach', $vm, '--storagectl', 'SATA', '--port', '0', '--device', '0', '--type', 'hdd', '--medium', $restored) | Out-Null
+
+    Assert-OwnedVm $vm
+    Invoke-VBox @('startvm', $vm, '--type', 'headless') | Out-Null
+    $record.StartedUtc = (Get-Date).ToUniversalTime().ToString('o')
+    Write-Host "[$(Get-Date -Format HH:mm:ss)] Booting the restored disk in $vm; screenshots every 15 s for $ObserveMinutes minutes"
+    $deadline = (Get-Date).AddMinutes($ObserveMinutes)
+    while ((Get-Date) -lt $deadline) {
+        Start-Sleep -Seconds 15
+        if ((Get-VmState $vm) -ne 'running') { $record.UnexpectedStop = (Get-Date).ToUniversalTime().ToString('o'); break }
+        $png = Join-Path $screens ("{0:yyyyMMddTHHmmss}.png" -f (Get-Date))
+        if ((Invoke-VBox @('controlvm', $vm, 'screenshotpng', $png) -AllowFailure).ExitCode -eq 0) { $shots.Add($png) }
+    }
+
+    Write-Host "[$(Get-Date -Format HH:mm:ss)] Pressing the ACPI power button"
+    if ((Get-VmState $vm) -eq 'running') { Invoke-VBox @('controlvm', $vm, 'acpipowerbutton') | Out-Null }
+    $stopBy = (Get-Date).AddMinutes($ShutdownMinutes)
+    while ((Get-Date) -lt $stopBy -and (Get-VmState $vm) -ne 'poweroff') { Start-Sleep -Seconds 5 }
+    if ((Get-VmState $vm) -ne 'poweroff') {
+        Invoke-VBox @('controlvm', $vm, 'poweroff') -AllowFailure | Out-Null
+        $record.ShutdownWasForced = $true
+    } else { $record.ShutdownWasForced = $false }
+    $record.ShutdownUtc = (Get-Date).ToUniversalTime().ToString('o')
+} finally {
+    if ($registered) {
+        try { if ((Get-VmState $vm) -ne 'poweroff') { Invoke-VBox @('controlvm', $vm, 'poweroff') -AllowFailure | Out-Null; Start-Sleep -Seconds 5 } } catch { }
+        Invoke-VBox @('unregistervm', $vm) -AllowFailure | Out-Null          # keeps the disk and VM files
+        Invoke-VBox @('closemedium', 'disk', $restored) -AllowFailure | Out-Null
+    }
+    $record.Screenshots = @($shots)
+    $record | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $work 'boot.json') -Encoding UTF8
+}
+Write-Host "Restored boot finished ($($shots.Count) screenshots, forced shutdown: $($record.ShutdownWasForced)). Inspect: $screens"

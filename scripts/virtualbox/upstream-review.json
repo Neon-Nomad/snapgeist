@@ -1,0 +1,29 @@
+{
+  "repository": "https://github.com/chryaner/mcp-virtualbox",
+  "schemaVersion": 2,
+  "reviewedSources": [
+    {
+      "role": "primary-source-review-first",
+      "commit": "b2cf66b18468033561ea5d7243d6cfcaedf145f3",
+      "packageVersion": "1.1.0",
+      "observedReleaseTag": null,
+      "scope": "Read operational lifecycle, process invocation, display, keyboard/mouse, guest-control and network execution code; no dependency supply-chain certification."
+    },
+    {
+      "role": "tagged-release-boundary-comparison-second",
+      "commit": "e821a757b8325cd110c350ad88946becf5d7c83c",
+      "packageVersion": "1.0.1",
+      "observedReleaseTag": "v1.0.1",
+      "scope": "Inspected package metadata and lifecycle attachment/configuration boundary, with relevant source diffs against the primary revision."
+    }
+  ],
+  "selectedMcpRuntimeVersion": null,
+  "approvedForConnection": false,
+  "decision": "use-restricted-vboxmanage-harness",
+  "reason": "Both revisions expose unrestricted media attachment and arbitrary modifyvm arguments without a VDI/VHDX-only policy or test-VM allowlist.",
+  "reviewMethod": "static-source-review-no-install-no-server-execution",
+  "hostVirtualBoxObserved": "7.2.22r175245",
+  "allowedAttachedHardDiskFormats": ["VDI"],
+  "vhdxPolicy": "Not yet supported by the harness. Never substitute VHD, VMDK or raw devices.",
+  "reviewDate": "2026-11-26"
+}

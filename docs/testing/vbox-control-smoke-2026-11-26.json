@@ -1,0 +1,40 @@
+{
+  "testKind": "image-only-vm-control-smoke",
+  "date": "2026-11-26",
+  "virtualBoxVersion": "7.2.22r175245",
+  "sessionId": "2c1f81f0-e5a1-4298-ade8-29e66b7c6b17",
+  "storage": {
+    "source": "owned standalone VDI copy with regenerated UUID",
+    "target": "new 512 MiB VDI",
+    "optical": "synthetic nonbootable ISO9660 descriptor fixture using RAW optical backend",
+    "sourcePort": "SATA 0:0",
+    "targetPort": "SATA 1:0",
+    "opticalPort": "SATA 2:0"
+  },
+  "observations": [
+    "VM started headless with EFI and one CPU",
+    "Captured and inspected EFI no-bootable-device screen",
+    "Sent Enter make/break scancodes 1c 9c",
+    "Captured firmware menu after key input",
+    "Deliberately malformed owned saved configuration was rejected for screenshot interaction",
+    "Ownership-only Stop still succeeded and observed poweroff",
+    "Stopped owned VM was unregistered without deleting files"
+  ],
+  "screenshots": [
+    {
+      "file": "screen-20261126-140537-574-e9501a15276a4c8c981b8818be8320dd.png",
+      "sha256": "f38c2022bb7bd29e683916ee4f6f22389cf5e0f3c8ce238498911676c2196b0d"
+    },
+    {
+      "file": "screen-20261126-140602-687-3a82aeabacfb4c5db8541e4482859f4e.png",
+      "sha256": "29384b7441d0536068d419b3d3956b8dda63fd1e096ad12a223334f4eb1faeb0"
+    }
+  ],
+  "artifactDirectory": ".superpowers/vbox-tests/2c1f81f0-e5a1-4298-ade8-29e66b7c6b17",
+  "physicalDisksAttached": false,
+  "upstreamMcpConnected": false,
+  "winpeBootVerified": false,
+  "windowsBootVerified": false,
+  "restoreVerified": false,
+  "isRecoveryProof": false
+}

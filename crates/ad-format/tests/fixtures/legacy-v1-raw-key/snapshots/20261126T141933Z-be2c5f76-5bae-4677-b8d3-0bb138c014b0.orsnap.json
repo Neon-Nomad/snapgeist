@@ -1,0 +1,29 @@
+{
+  "id": "be2c5f76-5bae-4677-b8d3-0bb138c014b0",
+  "created_at": "2026-11-26T14:19:33.310053Z",
+  "hostname": "SNAPGEIST-FIXTURE",
+  "kind": "FilesAndFolders",
+  "disk_model": null,
+  "disk_size_bytes": 36,
+  "partitions": [
+    {
+      "index": 0,
+      "label": "Public legacy-v1 compatibility fixture",
+      "filesystem": "STREAM",
+      "total_bytes": 36,
+      "used_bytes": 36,
+      "chunks": [
+        {
+          "id": "bd22ec134f9df23591a02dca8eadd0efc69965e83cf5ac1a93dcb62b0c819a9e",
+          "offset": 0,
+          "plain_len": 36,
+          "stored_len": 85
+        }
+      ]
+    }
+  ],
+  "total_plain_bytes": 36,
+  "total_stored_bytes": 85,
+  "verified_at": "2026-11-26T14:19:33.310073500Z",
+  "proof_of_boot": null
+}

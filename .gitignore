@@ -1,0 +1,27 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Node / Tauri
+node_modules/
+dist/
+apps/desktop/src-tauri/target/
+
+# IDE & OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
+
+# Local test repos
+*.orimg/
+.superpowers/
+e2e-whole-disk-sandbox/
+
+# Local tool state
+.claude/
+.impeccable/
+*.vhd
+*.vhdx
+*.iso

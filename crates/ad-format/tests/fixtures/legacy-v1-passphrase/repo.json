@@ -1,0 +1,10 @@
+{
+  "format_version": 1,
+  "repo_id": "01cf7785-35e8-4f41-903d-96420270ad1e",
+  "created_at": "2026-11-26T14:19:33.602499600Z",
+  "chunk_size": 4194304,
+  "compression": "zstd-3",
+  "encrypted": true,
+  "kdf": "argon2id",
+  "kdf_salt_hex": "3984a52e37ca470ebfc9ba6594d27b02"
+}
