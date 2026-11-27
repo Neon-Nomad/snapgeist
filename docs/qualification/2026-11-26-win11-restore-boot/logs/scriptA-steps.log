@@ -1,0 +1,17 @@
+Attaching source disk
+Writing known test files to the source C: drive
+Hashing every file on the source C: drive (this takes several minutes)
+Backing up the whole source disk with Snapgeist
+  disk-info exit 0
+  init exit 0
+  backup-disk exit 0
+  list-bundles exit 0
+  verify-1 exit 0
+  verify-2 exit 0
+  verify-3 exit 0
+  verify-4 exit 0
+Detaching the source disk
+Restoring onto a new blank disk
+  restore-disk exit 0
+Verifying the restored disk (read-only)
+Hashing every file on the restored C: drive (this takes several minutes)

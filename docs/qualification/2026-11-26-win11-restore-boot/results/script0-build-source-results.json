@@ -1,0 +1,15 @@
+{
+    "iso_hash_matches_microsoft":  true,
+    "image_is_expected_edition":  true,
+    "source_disk_was_blank":  true,
+    "layout_created":  true,
+    "dism_apply_succeeded":  true,
+    "bcdboot_image_exit_info":  "-1058471934",
+    "bcdboot_host_exit_info":  "0",
+    "bcdboot_succeeded":  true,
+    "esp_has_windows_boot_manager":  true,
+    "winre_on_recovery_partition":  true,
+    "reagentc_setreimage_succeeded":  true,
+    "first_boot_answer_file_written":  true,
+    "recovery_partition_typed":  true
+}

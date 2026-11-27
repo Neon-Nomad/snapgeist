@@ -1,0 +1,29 @@
+{
+    "SourceVm":  "Snapgeist-BootProof-Source-0ba8a836",
+    "SourceVhd":  "<repo>\\e2e-whole-disk-sandbox\\bootproof-20261126T122833\\source.vhd",
+    "RestoredVhd":  "<repo>\\e2e-whole-disk-sandbox\\bootproof-20261126T122833\\restored.vhd",
+    "RestoredUtc":  "2026-11-26T23:15:06.9216334Z",
+    "SystemLogLastRecordIdAtRestore":  332,
+    "BundleId":  "899d66ac-f07b-4eac-8ca7-74e6480161fe",
+    "CPartitionNumber":  3,
+    "EspOffset":  16777216,
+    "EspSize":  104857600,
+    "SourceBootSha256":  "25D8869E3C79083AE62C698A9DB9030748E3267BD53593357447F3F72761D1F2",
+    "TestFiles":  [
+                      {
+                          "Path":  "SnapgeistProof\\small-1MB.bin",
+                          "Bytes":  1048576,
+                          "Sha256":  "4122BDA392D5791E90618DDA5C545DA8A462498315B356569BB159FD0D8D6208"
+                      },
+                      {
+                          "Path":  "SnapgeistProof\\medium-50MB.bin",
+                          "Bytes":  52428800,
+                          "Sha256":  "395F02F1839EDD5C106BE2F84734D532E158989430AE3CE977F7E0304FA20F1B"
+                      },
+                      {
+                          "Path":  "SnapgeistProof\\large-200MB.bin",
+                          "Bytes":  209715200,
+                          "Sha256":  "EABC1507230344927F641B2D6E3AFBD7ED72B4724CAF00B81168C9E878930553"
+                      }
+                  ]
+}

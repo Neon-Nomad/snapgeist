@@ -208,3 +208,15 @@
 
 - [ ] **Step 1:** Only if A, Task 4 and B all pass, record the evidence: paths, results, the screenshot showing sign-in, the event IDs and their times. Change the status to "whole-disk restore of a Windows 11 VM boots and verifies (VirtualBox, VHD)". Keep the scope honest: one Windows 11 VM image, SATA virtual hardware, no NVMe, RST or 4Kn, no physical hardware.
 - [ ] **Step 2:** If anything fails, record the evidence and classify it as a Snapgeist defect or a tool/environment defect before any change.
+## Result: PASSED (2026-11-26)
+
+The milestone is closed. The summary is in [QUALIFICATION.md](../../../QUALIFICATION.md), and the sanitized evidence is in [docs/qualification/2026-11-26-win11-restore-boot/](../../qualification/2026-11-26-win11-restore-boot/README.md).
+
+- Script 0 (source build) and script A (backup, verify, restore, full comparison) each passed on their first complete run. The backup and restore ran once.
+- Script B failed twice on graceful shutdown because of test-tool faults, then passed:
+  1. The VirtualBox power button was pressed too early.
+  2. The power button meant standby on this guest, because VirtualBox exposes a battery.
+  3. The offline check looked for shutdown events that Windows writes only on the next boot.
+
+  The fixes were `-ShutdownMethod GuestCommand` (type `shutdown.exe /s /t 0`) and accepting `EventLog 6006` after the last start. Both were independently reviewed.
+- The engine was not changed during the milestone. The qualified engine source is tagged `qualified-whole-system-2026-11-26`.

@@ -1,0 +1,121 @@
+"RecordId","TimeCreated","Id","ProviderName","LevelDisplayName","Message"
+"379","11/26/2026 10:17:19 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'storqosflt' (10.0, ?1989?-?03?-?28T03:25:35.000000000Z) has successfully loaded and registered with Filter Manager."
+"378","11/26/2026 10:17:19 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'CldFlt' (10.0, ?2079?-?01?-?29T19:04:50.000000000Z) has successfully loaded and registered with Filter Manager."
+"377","11/26/2026 10:17:19 PM","1","Microsoft-Windows-FilterManager","Information","File System Filter 'CldFlt' (Version 10.0, ?2079?-?01?-?29T19:04:50.000000000Z) unloaded successfully."
+"376","11/26/2026 10:17:19 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'CldFlt' (10.0, ?2079?-?01?-?29T19:04:50.000000000Z) has successfully loaded and registered with Filter Manager."
+"375","11/26/2026 10:17:19 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'UnionFS' (10.0, ?2053?-?03?-?31T08:44:17.000000000Z) has successfully loaded and registered with Filter Manager."
+"374","11/26/2026 10:17:18 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'wcifs' (10.0, ?2036?-?03?-?13T16:07:44.000000000Z) has successfully loaded and registered with Filter Manager."
+"373","11/26/2026 10:17:18 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'luafv' (10.0, ?2057?-?12?-?24T13:49:34.000000000Z) has successfully loaded and registered with Filter Manager."
+"372","11/26/2026 10:17:18 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'bfs' (10.0, ?2040?-?12?-?25T00:51:46.000000000Z) has successfully loaded and registered with Filter Manager."
+"371","11/26/2026 10:17:12 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'applockerfltr' (10.0, ?2013?-?12?-?30T14:16:50.000000000Z) has successfully loaded and registered with Filter Manager."
+"370","11/26/2026 10:16:01 PM","16983","Microsoft-Windows-Directory-Services-SAM","Information","The security account manager is now logging periodic summary events for remote clients that call legacy password change or set RPC methods.
+
+For more information please see https://go.microsoft.com/fwlink/?linkid=2150956.
+"
+"369","11/26/2026 10:16:01 PM","16977","Microsoft-Windows-Directory-Services-SAM","Information","The domain is configured with the following minimum password length-related settings.
+
+MinimumPasswordLength: 0
+
+RelaxMinimumPasswordLengthLimits: 0
+
+MinimumPasswordLengthAudit: -1
+
+For more information see https://go.microsoft.com/fwlink/?LinkId=2097191.
+"
+"368","11/26/2026 10:16:01 PM","16962","Microsoft-Windows-Directory-Services-SAM","Information","Remote calls to the SAM database are being restricted using the default security descriptor: O:SYG:SYD:(A;;RC;;;BA).
+For more information please see http://go.microsoft.com/fwlink/?LinkId=787651."
+"367","11/26/2026 10:16:01 PM","6166","LsaSrv","Information","Status of the machine credential:
+
+Credential Guard running: 0
+Group Policy configuration: 0
+Machine password source: 0
+IUM bound machine password validity: 0
+Machine certificate present: 0
+"
+"366","11/26/2026 10:15:58 PM","6156","LsaSrv","Information","Credential Guard auto enablement status.
+
+Hardware Requirements for Virtualization Based Security:	1
+Domain Joined:	0
+Azure AD Joined:	0
+ Licensed for Credential Guard:	0
+Domain Controller:	0"
+"365","11/26/2026 10:15:57 PM","12","Microsoft-Windows-Wininit","Information","LSASS.exe was started as a protected process with level: 4."
+"364","11/26/2026 10:15:57 PM","14","Microsoft-Windows-Wininit","Information","Credential Guard configuration:
+
+Registry Configuration: 0x0
+Test Configuration: 0
+Auto Enablement: 0"
+"363","11/26/2026 10:15:55 PM","23","Microsoft-Windows-Wininit","Information","Boot App Anti-Rollback: Initialize Completed with status:
+HRESULT: The operation completed successfully.
+New timer needed: false
+New timer waiting for system update completion: false
+Previous latch timer exists but disabled by registry: false
+"
+"362","11/26/2026 10:15:55 PM","25","Microsoft-Windows-Wininit","Information","Boot App Anti-Rollback: Previous timer resumed with status:
+
+HRESULT: The operation completed successfully.
+Previous timer present: false
+Start time: ?1601?-?01?-?01T00:00:00.000000000Z
+Grace period: 0
+Attempted recovery enforcement succeeded: false
+"
+"361","11/26/2026 10:15:55 PM","19","Microsoft-Windows-Wininit","Information","Virtualization Based Security new timer creation status
+
+HRESULT: The operation completed successfully.
+New latch timer needed: false
+New latch timer waiting for system update completion: false
+Previous latch timer exists but disabled by registry: false
+Policy file exists: false
+"
+"360","11/26/2026 10:15:52 PM","24","Microsoft-Windows-Kernel-General","Information","The time zone information was refreshed with exit reason 0. Current time zone bias is 480."
+"359","11/26/2026 10:15:48 PM","98","Microsoft-Windows-Ntfs","Information","Volume \\?\Volume{ba4c05e3-be90-495a-a409-52a3adbc621e} (\Device\HarddiskVolume4) is healthy.  No action is needed."
+"358","11/26/2026 10:15:43 PM","521","Microsoft-Windows-Kernel-Power","Information","Active battery count change."
+"357","11/26/2026 10:15:43 PM","55","Microsoft-Windows-Kernel-Processor-Power","Information","Processor 0 in group 0 exposes the following power management capabilities:
+
+Idle state type: ACPI Idle (C) States (1 state(s))
+
+Performance state type: None
+Nominal Frequency (MHz): 2918
+Maximum performance percentage: 100
+Minimum performance percentage: 100
+Minimum throttle percentage: 100"
+"356","11/26/2026 10:15:42 PM","172","Microsoft-Windows-Kernel-Power","Information","Connectivity state in standby: Disconnected, Reason: NIC compliance"
+"355","11/26/2026 10:15:42 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'npsvctrig' (10.0, ?1978?-?05?-?14T01:13:30.000000000Z) has successfully loaded and registered with Filter Manager."
+"354","11/26/2026 10:15:41 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'FileCrypt' (10.0, ?2075?-?08?-?31T14:07:07.000000000Z) has successfully loaded and registered with Filter Manager."
+"353","11/26/2026 10:15:40 PM","98","Microsoft-Windows-Ntfs","Information","Volume C: (\Device\HarddiskVolume3) is healthy.  No action is needed."
+"352","11/26/2026 10:15:39 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'WdFilter' (10.0, ?2028?-?06?-?06T01:57:32.000000000Z) has successfully loaded and registered with Filter Manager."
+"351","11/26/2026 10:15:39 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'Wof' (10.0, ?2010?-?05?-?10T00:46:27.000000000Z) has successfully loaded and registered with Filter Manager."
+"350","11/26/2026 10:15:39 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'FileInfo' (10.0, ?2093?-?04?-?01T17:29:43.000000000Z) has successfully loaded and registered with Filter Manager."
+"349","11/26/2026 10:15:37 PM","16","Microsoft-Windows-HAL","Information","IOMMU fault reporting has been initialized."
+"348","11/26/2026 10:15:37 PM","20","Microsoft-Windows-Kernel-General","Information","The leap second configuration has been updated.
+Reason: Leap second data initialized from registry during boot
+Leap seconds enabled: true
+New leap second count: 0
+Old leap second count: 0"
+"347","11/26/2026 10:15:37 PM","32","Microsoft-Windows-Kernel-Boot","Information","The bootmgr spent 0 ms waiting for user input."
+"346","11/26/2026 10:15:37 PM","18","Microsoft-Windows-Kernel-Boot","Information","There are 0x1 boot options on this system."
+"345","11/26/2026 10:15:37 PM","27","Microsoft-Windows-Kernel-Boot","Information","The boot type was 0x0."
+"344","11/26/2026 10:15:37 PM","25","Microsoft-Windows-Kernel-Boot","Information","The boot menu policy was 0x1."
+"343","11/26/2026 10:15:37 PM","238","Microsoft-Windows-Kernel-Boot","Information","EFI time zone bias: 2047. Daylight flags: 0. Firmware time: ?2026?-?11?-?26T19:15:28.000000000Z."
+"342","11/26/2026 10:15:37 PM","20","Microsoft-Windows-Kernel-Boot","Information","The last shutdown's success status was true. The last boot's success status was true."
+"341","11/26/2026 10:15:37 PM","153","Microsoft-Windows-Kernel-Boot","Information","Virtualization-based security (policies: 0) is disabled."
+"340","11/26/2026 10:15:37 PM","25","Microsoft-Windows-Kernel-General","Information","The system time was initialized to ?2026?-?11?-?27T03:15:35.500000000Z. 
+
+Loader time: ?2026?-?11?-?27T03:15:28.000000000Z
+Internal boot flags: 0x2
+HAL RTC error code: 0x0
+RTC time is in UTC: false
+Soft boot: false
+Success: true
+Phase: 0"
+"339","11/26/2026 10:15:37 PM","12","Microsoft-Windows-Kernel-General","Information","The operating system started at system time ?2026?-?11?-?27T03:15:35.500000000Z."
+"338","11/26/2026 6:23:39 PM","13","Microsoft-Windows-Kernel-General","Information","The operating system is shutting down at system time ?2026?-?11?-?26T23:23:39.554058600Z."
+"337","11/26/2026 6:23:39 PM","577","Microsoft-Windows-Kernel-Power","Information","The system has prepared for a system initiated reboot from Active."
+"336","11/26/2026 6:23:34 PM","109","Microsoft-Windows-Kernel-Power","Information","The kernel power manager has initiated a shutdown transition.
+
+Action: Power Action Shutdown 
+Event Code: 0x0 
+Reason: Kernel API"
+"335","11/26/2026 10:17:30 PM","6013","EventLog","Information","The system uptime is 114 seconds."
+"334","11/26/2026 10:17:30 PM","6005","EventLog","Information","The Event log service was started."
+"333","11/26/2026 10:17:30 PM","6009","EventLog","Information","Microsoft (R) Windows (R) 10.00. 26300  Multiprocessor Free."

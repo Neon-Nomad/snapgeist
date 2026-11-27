@@ -200,3 +200,6 @@ The harness is now gated:
 ### Still not proven
 
 Whole-disk recovery of a real Windows installation: a restored Windows system must boot and its data integrity must be independently verified. That is the next step.
+## Restored Windows boot: PASSED (2026-11-26)
+
+This milestone required that whole-disk recovery not be marked as proven until a restored Windows system boots and its data integrity is independently verified. That condition is now met within the tested scope, which is one Windows 11 Pro VM on SATA virtual hardware. See [QUALIFICATION.md](../../../QUALIFICATION.md) and the [restore-and-boot plan](2026-11-26-windows-restore-boot-proof.md#result-passed-2026-11-26).

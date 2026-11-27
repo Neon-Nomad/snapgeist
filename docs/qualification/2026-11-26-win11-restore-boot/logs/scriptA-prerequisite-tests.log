@@ -1,0 +1,146 @@
+
+
+
+
+
+Describing Path guards
+ [+] accepts and normalizes a .vhdx inside the sandbox 4.01s
+ [+] rejects a CIM disk object (the failure in the 20th run) with a clear message 163ms
+ [+] rejects null, relative, outside-sandbox, quoted, unnormalized and wrong-extension paths 155ms
+ [+] requires mount folders to be inside the mount root and not .vhdx files 69ms
+ [+] refuses objects for device and file paths too 71ms
+Describing VHD support (boot proof uses VirtualBox-writable .vhd disks)
+ [+] accepts .vhd and .vhdx inside the sandbox 168ms
+ [+] refuses other extensions and lookalikes 61ms
+ [+] keeps Assert-SandboxVhdx strictly .vhdx for the existing e2e script 29ms
+ [+] builds and allows DiskPart lines for .vhd 87ms
+ [+] allows exactly the extra line forms the Windows image build needs 52ms
+ [+] attach/detach/disk helpers accept .vhd and still refuse objects 55ms
+Describing DiskPart command construction
+ [+] quotes paths (including spaces) exactly 106ms
+ [+] accepts the numeric forms the e2e script produces 53ms
+ [+] rejects bad sizes and partition numbers 92ms
+ [+] rejects the disk object from the failed run before DiskPart is started 80ms
+ [+] joins allowed lines with CRLF 34ms
+ [+] refuses every line not on the allow-list, including abbreviations 97ms
+ [+] accepts every DiskPart line literally present in the e2e scripts 229ms
+ [+] Invoke-Diskpart refuses a script that does not select a virtual disk by file 40ms
+ [+] Dismount-TestVhdx does nothing for a VHDX that does not exist 65ms
+Describing Native process invocation (stdout/stderr separated, Windows argument quoting)
+ [+] quotes arguments by the Windows command-line rules 71ms
+ [+] passes a path with spaces intact to the Snapgeist CLI and keeps stderr out of stdout 121ms
+ [+] Invoke-Cli returns stdout only and logs both streams 146ms
+Describing Range hashing and copying (files)
+ [+] hashes whole and partial ranges correctly 179ms
+ [+] copies a range, refuses to overwrite, detects short reads, and releases handles 183ms
+Describing Offline VHDX reader
+ [+] matches the standard CRC-32C check value 95ms
+ [+] reads present, absent and zero blocks, and ranges that span blocks 212ms
+ [+] falls back past a corrupt header and refuses pending logs, differencing disks and out-of-range reads 193ms
+ [+] is reached through the guarded wrapper, which rejects a disk object (the 20th-run failure) 628ms
+Describing FAT32 tools on a synthetic image
+ [+] extracts a two-cluster file by 8.3 path and detects corruption 126ms
+ [+] accepts a new System Volume Information tree in free space and decodes its timestamp 65ms
+ [+] reports every other kind of change as a violation 211ms
+ [+] lists every differing byte with offset, sector and both values 57ms
+Describing Cross-disk comparison of Windows changes
+ [+] accepts differences only in directory-entry timestamp fields 150ms
+ [+] rejects differences outside timestamp fields and differing offsets 26ms
+Describing Real Windows ESP changes (fixed test data, never the live sandbox)
+ [+] test data is present 43ms
+ [+] both disks changed the same 600 bytes, differing only in directory-entry timestamps 46ms
+ [+] the changed sectors are FSInfo, the two FAT copies, the root directory and new directory clusters 49ms
+Describing Static analysis of the e2e scripts
+ [+] e2e-whole-disk-vhdx.ps1 parses 62ms
+ [+] e2e-whole-disk-vhdx.ps1 is pure ASCII 240ms
+ [+] e2e-whole-disk-vhdx.ps1 does not assign automatic variables 91ms
+ [+] e2e-whole-disk-vhdx.ps1 has no hand-written DiskPart vdisk selection 23ms
+ [+] e2e-whole-disk-helpers.ps1 parses 15ms
+ [+] e2e-whole-disk-helpers.ps1 is pure ASCII 240ms
+ [+] e2e-whole-disk-helpers.ps1 does not assign automatic variables 17ms
+ [!] e2e-whole-disk-helpers.ps1 has no hand-written DiskPart vdisk selection 2ms
+ [+] validate-e2e-tools-elevated.ps1 parses 10ms
+ [+] validate-e2e-tools-elevated.ps1 is pure ASCII 36ms
+ [+] validate-e2e-tools-elevated.ps1 does not assign automatic variables 12ms
+ [+] validate-e2e-tools-elevated.ps1 has no hand-written DiskPart vdisk selection 8ms
+ [+] no variable name is used in two different capitalizations within one scope (PowerShell names are case-insensitive) 387ms
+ [+] the collision check detects the exact 20th-run defect 79ms
+ [+] the integration script runs these tests as a prerequisite before touching any disk 96ms
+ [+] every command called is defined or available 203ms
+ [+] no path or image parameter is declared [string] (it would silently stringify objects) 20ms
+Tests completed in 9.88s
+Passed: 54 Failed: 0 Skipped: 1 Pending: 0 Inconclusive: 0
+
+
+
+
+
+Describing ISO verification
+ [+] accepts the matching hash in any letter case and with surrounding spaces 687ms
+ [+] rejects a different hash and malformed hashes 123ms
+ [+] throws for a missing file 27ms
+Describing Owned VM names
+ [+] follows Snapgeist-BootProof-<Role>-<8 hex> 103ms
+ [+] rejects roles that are not simple words 40ms
+ [+] recognizes only its own VM names 16ms
+Describing Unattended answer-file template
+ [+] is well-formed XML once VirtualBox placeholders are substituted 51ms
+ [+] prevents automatic device encryption synchronously in the specialize pass 50ms
+ [+] differs from the VirtualBox original only by the added block and header comment 32ms
+Describing File manifests
+ [+] hashes files by relative path 112ms
+ [+] records junctions by reparse tag and never follows them 18ms
+ [+] skips System Volume Information and the Recycle Bin 29ms
+Describing Manifest comparison with VSS exclusions
+ [+] passes when identical 76ms
+ [+] classifies a missing pagefile.sys as a VSS exclusion 26ms
+ [+] fails on a changed, an unexplained missing, or an extra file 23ms
+ [+] treats files unreadable identically on both sides as unverified, not as matches 21ms
+Describing FilesNotToSnapshot rules
+ [+] converts root-relative, environment and drive-qualified entries 47ms
+ [+] ignores entries it cannot resolve rather than guessing 22ms
+ [+] always includes pagefile, swapfile and hiberfil at the volume root 23ms
+Describing Boot event evaluation (by event record number, never by clock)
+ [+] passes on a start newer than the restore followed by a full shutdown 69ms
+ [+] accepts a Fast Startup (hybrid) shutdown, logged as Kernel-Power 109 11ms
+ [+] fails when the only start was already on the disk at restore time 9ms
+ [+] ignores a shutdown that precedes the restored start 9ms
+ [+] fails and lists NTFS or disk errors after the restore 12ms
+Describing VSS exclusions on a non-system volume
+ [+] keeps only root-relative entries (and built-ins) for a volume that is not the host system volume 43ms
+Describing Copying protected files with backup semantics
+ [+] copies a file byte for byte and refuses to overwrite 54ms
+Describing First-boot answer file for the applied image
+ [+] derives a specialize + oobeSystem answer file from the VirtualBox-generated one 105ms
+ [+] refuses a source answer file without the encryption guard 28ms
+Describing Prerequisite gate
+[15:49:25] Prerequisite tests: pass.Tests.ps1
+ [+] passes when every suite passes 1.6s
+[15:49:27] Prerequisite tests: pass.Tests.ps1
+[15:49:28] Prerequisite tests: fail.Tests.ps1
+ [+] throws when any suite fails, naming it 2.98s
+ [+] throws for a missing suite 33ms
+ [+] is called by every elevated script before any disk operation 73ms
+Describing Static analysis of the boot-proof scripts
+ [+] backup-restore-windows-elevated.ps1 parses and is pure ASCII 296ms
+ [+] backup-restore-windows-elevated.ps1 has no variable used in two capitalizations within one scope 206ms
+ [+] backup-restore-windows-elevated.ps1 calls only defined or available commands 1.26s
+ [+] boot-restored-windows.ps1 parses and is pure ASCII 51ms
+ [+] boot-restored-windows.ps1 has no variable used in two capitalizations within one scope 18ms
+ [+] boot-restored-windows.ps1 calls only defined or available commands 59ms
+ [+] build-windows-source-disk-elevated.ps1 parses and is pure ASCII 108ms
+ [+] build-windows-source-disk-elevated.ps1 has no variable used in two capitalizations within one scope 32ms
+ [+] build-windows-source-disk-elevated.ps1 calls only defined or available commands 222ms
+ [+] new-windows-source-vm.ps1 parses and is pure ASCII 84ms
+ [+] new-windows-source-vm.ps1 has no variable used in two capitalizations within one scope 36ms
+ [+] new-windows-source-vm.ps1 calls only defined or available commands 56ms
+ [+] verify-booted-windows-elevated.ps1 parses and is pure ASCII 43ms
+ [+] verify-booted-windows-elevated.ps1 has no variable used in two capitalizations within one scope 23ms
+ [+] verify-booted-windows-elevated.ps1 calls only defined or available commands 50ms
+ [+] BootProof.psm1 parses and is pure ASCII 124ms
+ [+] BootProof.psm1 has no variable used in two capitalizations within one scope 44ms
+ [+] BootProof.psm1 calls only defined or available commands 58ms
+ [+] embeds C# only in single-quoted here-strings (PowerShell would expand $names inside double quotes) 29ms
+ [+] every VM-changing VBoxManage call in the source-VM builder follows an owned-name check 31ms
+Tests completed in 9.4s
+Passed: 52 Failed: 0 Skipped: 0 Pending: 0 Inconclusive: 0

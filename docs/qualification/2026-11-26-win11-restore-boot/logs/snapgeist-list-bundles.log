@@ -1,0 +1,39 @@
+[
+  {
+    "created_at": "2026-11-26T22:10:57.503300400Z",
+    "disk_size_bytes": 68719476736,
+    "id": "899d66ac-f07b-4eac-8ca7-74e6480161fe",
+    "partitions": [
+      {
+        "gpt_type_guid": "e3c9e316-0b5c-4db8-817d-f92df00215ae",
+        "length_bytes": 16759808,
+        "offset_bytes": 17408,
+        "partition_number": 1,
+        "volume_snapshot_id": "d3f08800-9ac8-48ae-973b-da56a98364e4"
+      },
+      {
+        "gpt_type_guid": "c12a7328-f81f-11d2-ba4b-00a0c93ec93b",
+        "length_bytes": 104857600,
+        "offset_bytes": 16777216,
+        "partition_number": 2,
+        "volume_snapshot_id": "07b33b98-339c-4343-9cab-a07d829e89e7"
+      },
+      {
+        "gpt_type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+        "length_bytes": 67398270976,
+        "offset_bytes": 121634816,
+        "partition_number": 3,
+        "volume_snapshot_id": "8738b218-b7f3-4da8-96d9-4bfef4be767e"
+      },
+      {
+        "gpt_type_guid": "de94bba4-06d1-4d40-a16a-bfd50179d6ac",
+        "length_bytes": 1198522368,
+        "offset_bytes": 67519905792,
+        "partition_number": 4,
+        "volume_snapshot_id": "54b41fc1-7b59-41f0-9fbc-b2903a92d9bc"
+      }
+    ],
+    "required_destination_bytes": 68718445056
+  }
+]
+

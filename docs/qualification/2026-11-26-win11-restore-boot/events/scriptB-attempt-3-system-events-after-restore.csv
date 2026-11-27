@@ -1,0 +1,576 @@
+"RecordId","TimeCreated","Id","ProviderName","LevelDisplayName","Message"
+"599","11/27/2026 12:04:50 AM","50037","Microsoft-Windows-Dhcp-Client","Information","DHCPv4 client service is stopped. ShutDown Flag value is 1"
+"598","11/27/2026 12:04:50 AM","6006","EventLog","Information","The Event log service was stopped."
+"597","11/27/2026 12:04:49 AM","51047","Microsoft-Windows-DHCPv6-Client","Information","DHCPv6 client service is stopped. ShutDown Flag value is 1"
+"596","11/27/2026 12:04:49 AM","50106","Microsoft-Windows-Dhcp-Client","Information","DHCPv4 is waiting on DHCPv6 service to stop"
+"595","11/27/2026 12:04:49 AM","50105","Microsoft-Windows-Dhcp-Client","Information","DHCPv4 client ProcessDHCPRequestForever received TERMINATE_EVENT"
+"594","11/27/2026 12:04:49 AM","50104","Microsoft-Windows-Dhcp-Client","Information","DHCPv4 client received shutdown notification"
+"593","11/27/2026 12:04:33 AM","7002","Microsoft-Windows-Winlogon","Information","User Logoff Notification for Customer Experience Improvement Program"
+"592","11/27/2026 12:04:17 AM","100","winsrvext","Warning","Process C:\Users\snapgeist\AppData\Local\Microsoft\OneDrive\OneDrive.exe is delaying system shutdown after 5000 milliseconds."
+"591","11/27/2026 12:04:10 AM","100","winsrvext","Warning","Process C:\Windows\System32\SecurityHealthSystray.exe is delaying system shutdown after 5031 milliseconds."
+"590","11/27/2026 12:04:01 AM","1074","User32","Information","The process C:\Windows\system32\shutdown.exe (SNAPGEIST-SRC) has initiated the shutdown of computer SNAPGEIST-SRC on behalf of user SNAPGEIST-SRC\snapgeist for the following reason: No title for this reason could be found
+ Reason Code: 0x800000ff
+ Shutdown Type: shutdown
+ Comment: "
+"589","11/27/2026 12:01:59 AM","10010","Microsoft-Windows-DistributedCOM","Error","The server {C980E4C2-C178-4572-935D-A8A429884806} did not register with DCOM within the required timeout."
+"588","11/27/2026 12:01:15 AM","10016","Microsoft-Windows-DistributedCOM","Warning","The application-specific permission settings do not grant Local Launch permission for the COM Server application with CLSID 
+Windows.SecurityCenter.WscDataProtection
+ and APPID 
+Unavailable
+ to the user NT AUTHORITY\SYSTEM SID (S-1-5-18) from address LocalHost (Using LRPC) running in the application container Unavailable SID (Unavailable). This security permission can be modified using the Component Services administrative tool."
+"587","11/27/2026 12:00:47 AM","10016","Microsoft-Windows-DistributedCOM","Warning","The application-specific permission settings do not grant Local Activation permission for the COM Server application with CLSID 
+{9EA82395-E31B-41CA-8DF7-EC1CEE7194DF}
+ and APPID 
+{2ED83BAA-B2FD-43B1-99BF-E6149C622692}
+ to the user NT AUTHORITY\NETWORK SERVICE SID (S-1-5-20) from address LocalHost (Using LRPC) running in the application container Unavailable SID (Unavailable). This security permission can be modified using the Component Services administrative tool."
+"586","11/27/2026 12:00:28 AM","7045","Service Control Manager","Information","A service was installed in the system.
+
+Service Name:  Microsoft Defender Core Service
+Service File Name:  ""C:\Program Files\Windows Defender\MpDefenderCoreService.exe""
+Service Type:  user mode service
+Service Start Type:  auto start
+Service Account:  LocalSystem"
+"585","11/27/2026 12:00:00 AM","7034","Service Control Manager","Error","The App Readiness service terminated unexpectedly.  It has done this 1 time(s)."
+"584","11/26/2026 11:57:22 PM","7001","Microsoft-Windows-Winlogon","Information","User Logon Notification for Customer Experience Improvement Program"
+"583","11/26/2026 11:56:54 PM","7026","Service Control Manager","Information","The following boot-start or system-start driver(s) did not load: 
+dam
+uiomap"
+"582","11/26/2026 11:55:50 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://+:10246/MDEServer/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"581","11/26/2026 11:55:50 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://+:10247/apps/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"580","11/26/2026 11:55:50 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://+:10243/WMPNSSv4/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"579","11/26/2026 11:55:50 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL https://+:10245/WMPNSSv4/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"578","11/26/2026 11:55:50 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://+:80/116B50EB-ECE2-41ac-8429-9F9E963361B7/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"577","11/26/2026 11:55:50 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL https://+:443/C574AC30-5794-4AEE-B1BB-6651C5315029/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"576","11/26/2026 11:55:50 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://+:80/0131501b-d67f-491b-9a40-c4bf27bcb4d4/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"575","11/26/2026 11:55:50 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL https://+:443/sra_{BA195980-CD49-458b-9E23-C84EE0ADCD75}/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"574","11/26/2026 11:55:50 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL https://+:3392/rdp/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"573","11/26/2026 11:55:50 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://+:5985/wsman/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"572","11/26/2026 11:55:50 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://+:47001/wsman/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"571","11/26/2026 11:55:50 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL https://+:5986/wsman/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"570","11/26/2026 11:55:50 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://*:2869/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"569","11/26/2026 11:55:50 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL https://*:5358/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"568","11/26/2026 11:55:50 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://+:80/Temporary_Listen_Addresses/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"567","11/26/2026 11:55:50 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://*:5357/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"566","11/26/2026 11:55:48 PM","51046","Microsoft-Windows-DHCPv6-Client","Information","DHCPv6 client service is started"
+"565","11/26/2026 11:55:48 PM","50036","Microsoft-Windows-Dhcp-Client","Information","DHCPv4 client service is started"
+"564","11/26/2026 11:55:48 PM","50103","Microsoft-Windows-Dhcp-Client","Information","DHCPv4 client registered for shutdown notification"
+"563","11/26/2026 11:55:48 PM","50036","Microsoft-Windows-Dhcp-Client","Information","DHCPv4 client service is started"
+"562","11/26/2026 11:55:34 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'bindflt' (10.0, ?2011?-?07?-?23T07:20:48.000000000Z) has successfully loaded and registered with Filter Manager."
+"561","11/26/2026 11:55:34 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'storqosflt' (10.0, ?1989?-?03?-?28T03:25:35.000000000Z) has successfully loaded and registered with Filter Manager."
+"560","11/26/2026 11:55:33 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'CldFlt' (10.0, ?2079?-?01?-?29T19:04:50.000000000Z) has successfully loaded and registered with Filter Manager."
+"559","11/26/2026 11:55:33 PM","1","Microsoft-Windows-FilterManager","Information","File System Filter 'CldFlt' (Version 10.0, ?2079?-?01?-?29T19:04:50.000000000Z) unloaded successfully."
+"558","11/26/2026 11:55:33 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'CldFlt' (10.0, ?2079?-?01?-?29T19:04:50.000000000Z) has successfully loaded and registered with Filter Manager."
+"557","11/26/2026 11:55:33 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'UnionFS' (10.0, ?2053?-?03?-?31T08:44:17.000000000Z) has successfully loaded and registered with Filter Manager."
+"556","11/26/2026 11:55:33 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'wcifs' (10.0, ?2036?-?03?-?13T16:07:44.000000000Z) has successfully loaded and registered with Filter Manager."
+"555","11/26/2026 11:55:33 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'luafv' (10.0, ?2057?-?12?-?24T13:49:34.000000000Z) has successfully loaded and registered with Filter Manager."
+"554","11/26/2026 11:55:32 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'bfs' (10.0, ?2040?-?12?-?25T00:51:46.000000000Z) has successfully loaded and registered with Filter Manager."
+"553","11/26/2026 11:55:28 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'applockerfltr' (10.0, ?2013?-?12?-?30T14:16:50.000000000Z) has successfully loaded and registered with Filter Manager."
+"552","11/26/2026 11:54:59 PM","16983","Microsoft-Windows-Directory-Services-SAM","Information","The security account manager is now logging periodic summary events for remote clients that call legacy password change or set RPC methods.
+
+For more information please see https://go.microsoft.com/fwlink/?linkid=2150956.
+"
+"551","11/26/2026 11:54:59 PM","16977","Microsoft-Windows-Directory-Services-SAM","Information","The domain is configured with the following minimum password length-related settings.
+
+MinimumPasswordLength: 0
+
+RelaxMinimumPasswordLengthLimits: 0
+
+MinimumPasswordLengthAudit: -1
+
+For more information see https://go.microsoft.com/fwlink/?LinkId=2097191.
+"
+"550","11/26/2026 11:54:59 PM","16962","Microsoft-Windows-Directory-Services-SAM","Information","Remote calls to the SAM database are being restricted using the default security descriptor: O:SYG:SYD:(A;;RC;;;BA).
+For more information please see http://go.microsoft.com/fwlink/?LinkId=787651."
+"549","11/26/2026 11:54:58 PM","6166","LsaSrv","Information","Status of the machine credential:
+
+Credential Guard running: 0
+Group Policy configuration: 0
+Machine password source: 0
+IUM bound machine password validity: 0
+Machine certificate present: 0
+"
+"548","11/26/2026 11:54:56 PM","6156","LsaSrv","Information","Credential Guard auto enablement status.
+
+Hardware Requirements for Virtualization Based Security:	1
+Domain Joined:	0
+Azure AD Joined:	0
+ Licensed for Credential Guard:	0
+Domain Controller:	0"
+"547","11/26/2026 11:54:55 PM","12","Microsoft-Windows-Wininit","Information","LSASS.exe was started as a protected process with level: 4."
+"546","11/26/2026 11:54:55 PM","14","Microsoft-Windows-Wininit","Information","Credential Guard configuration:
+
+Registry Configuration: 0x0
+Test Configuration: 0
+Auto Enablement: 0"
+"545","11/26/2026 11:54:54 PM","23","Microsoft-Windows-Wininit","Information","Boot App Anti-Rollback: Initialize Completed with status:
+HRESULT: The operation completed successfully.
+New timer needed: false
+New timer waiting for system update completion: false
+Previous latch timer exists but disabled by registry: false
+"
+"544","11/26/2026 11:54:54 PM","25","Microsoft-Windows-Wininit","Information","Boot App Anti-Rollback: Previous timer resumed with status:
+
+HRESULT: The operation completed successfully.
+Previous timer present: false
+Start time: ?1601?-?01?-?01T00:00:00.000000000Z
+Grace period: 0
+Attempted recovery enforcement succeeded: false
+"
+"543","11/26/2026 11:54:54 PM","19","Microsoft-Windows-Wininit","Information","Virtualization Based Security new timer creation status
+
+HRESULT: The operation completed successfully.
+New latch timer needed: false
+New latch timer waiting for system update completion: false
+Previous latch timer exists but disabled by registry: false
+Policy file exists: false
+"
+"542","11/26/2026 11:54:51 PM","24","Microsoft-Windows-Kernel-General","Information","The time zone information was refreshed with exit reason 0. Current time zone bias is 480."
+"541","11/26/2026 11:54:48 PM","98","Microsoft-Windows-Ntfs","Information","Volume \\?\Volume{ba4c05e3-be90-495a-a409-52a3adbc621e} (\Device\HarddiskVolume4) is healthy.  No action is needed."
+"540","11/26/2026 11:54:29 PM","521","Microsoft-Windows-Kernel-Power","Information","Active battery count change."
+"539","11/26/2026 11:54:28 PM","55","Microsoft-Windows-Kernel-Processor-Power","Information","Processor 0 in group 0 exposes the following power management capabilities:
+
+Idle state type: ACPI Idle (C) States (1 state(s))
+
+Performance state type: None
+Nominal Frequency (MHz): 2918
+Maximum performance percentage: 100
+Minimum performance percentage: 100
+Minimum throttle percentage: 100"
+"538","11/26/2026 11:54:28 PM","172","Microsoft-Windows-Kernel-Power","Information","Connectivity state in standby: Disconnected, Reason: NIC compliance"
+"537","11/26/2026 11:54:28 PM","41","Microsoft-Windows-Kernel-Power","Critical","The system has rebooted without cleanly shutting down first. This error could be caused if the system stopped responding, crashed, or lost power unexpectedly."
+"536","11/26/2026 11:54:27 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'npsvctrig' (10.0, ?1978?-?05?-?14T01:13:30.000000000Z) has successfully loaded and registered with Filter Manager."
+"535","11/26/2026 11:54:26 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'UCPD' (10.0, ?2104?-?11?-?24T15:34:34.000000000Z) has successfully loaded and registered with Filter Manager."
+"534","11/26/2026 11:54:26 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'FileCrypt' (10.0, ?2075?-?08?-?31T14:07:07.000000000Z) has successfully loaded and registered with Filter Manager."
+"533","11/26/2026 11:54:26 PM","98","Microsoft-Windows-Ntfs","Information","Volume C: (\Device\HarddiskVolume3) is healthy.  No action is needed."
+"532","11/26/2026 11:53:26 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'WdFilter' (10.0, ?2028?-?06?-?06T01:57:32.000000000Z) has successfully loaded and registered with Filter Manager."
+"531","11/26/2026 11:53:26 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'Wof' (10.0, ?2010?-?05?-?10T00:46:27.000000000Z) has successfully loaded and registered with Filter Manager."
+"530","11/26/2026 11:53:26 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'FileInfo' (10.0, ?2093?-?04?-?01T17:29:43.000000000Z) has successfully loaded and registered with Filter Manager."
+"529","11/26/2026 11:53:24 PM","16","Microsoft-Windows-HAL","Information","IOMMU fault reporting has been initialized."
+"528","11/26/2026 11:53:24 PM","20","Microsoft-Windows-Kernel-General","Information","The leap second configuration has been updated.
+Reason: Leap second data initialized from registry during boot
+Leap seconds enabled: true
+New leap second count: 0
+Old leap second count: 0"
+"527","11/26/2026 11:53:24 PM","32","Microsoft-Windows-Kernel-Boot","Information","The bootmgr spent 0 ms waiting for user input."
+"526","11/26/2026 11:53:24 PM","18","Microsoft-Windows-Kernel-Boot","Information","There are 0x1 boot options on this system."
+"525","11/26/2026 11:53:24 PM","27","Microsoft-Windows-Kernel-Boot","Information","The boot type was 0x0."
+"524","11/26/2026 11:53:24 PM","25","Microsoft-Windows-Kernel-Boot","Information","The boot menu policy was 0x1."
+"523","11/26/2026 11:53:24 PM","238","Microsoft-Windows-Kernel-Boot","Information","EFI time zone bias: 2047. Daylight flags: 0. Firmware time: ?2026?-?11?-?26T20:53:14.000000000Z."
+"522","11/26/2026 11:53:24 PM","20","Microsoft-Windows-Kernel-Boot","Information","The last shutdown's success status was false. The last boot's success status was true."
+"521","11/26/2026 11:53:24 PM","153","Microsoft-Windows-Kernel-Boot","Information","Virtualization-based security (policies: 0) is disabled."
+"520","11/26/2026 11:55:45 PM","6013","EventLog","Information","The system uptime is 142 seconds."
+"519","11/26/2026 11:55:45 PM","6005","EventLog","Information","The Event log service was started."
+"518","11/26/2026 11:55:45 PM","6009","EventLog","Information","Microsoft (R) Windows (R) 10.00. 26300  Multiprocessor Free."
+"517","11/26/2026 11:55:45 PM","6008","EventLog","Error","The previous system shutdown at 8:28:52 PM on ?11/?26/?2026 was unexpected."
+"516","11/26/2026 11:53:24 PM","25","Microsoft-Windows-Kernel-General","Information","The system time was initialized to ?2026?-?11?-?27T04:53:22.500000000Z. 
+
+Loader time: ?2026?-?11?-?27T04:53:14.000000000Z
+Internal boot flags: 0x2
+HAL RTC error code: 0x0
+RTC time is in UTC: false
+Soft boot: false
+Success: true
+Phase: 0"
+"515","11/26/2026 11:53:24 PM","12","Microsoft-Windows-Kernel-General","Information","The operating system started at system time ?2026?-?11?-?27T04:53:22.500000000Z."
+"514","11/26/2026 11:37:13 PM","566","Microsoft-Windows-Kernel-Power","Information","The system session has transitioned from 3 to 4.
+
+Reason SessionUnlock 
+
+BootId: 4"
+"513","11/26/2026 11:32:13 PM","566","Microsoft-Windows-Kernel-Power","Information","The system session has transitioned from 1 to 3.
+
+Reason Unknown 
+
+BootId: 4"
+"512","11/26/2026 11:26:02 PM","16","Microsoft-Windows-Kernel-General","Information","The access history in hive \??\C:\ProgramData\Microsoft\Provisioning\Microsoft-Desktop-Provisioning-Sequence.dat was cleared updating 0 keys and creating 0 modified pages."
+"511","11/26/2026 11:19:55 PM","7040","Service Control Manager","Information","The start type of the UCPD service was changed from auto start to system start."
+"510","11/26/2026 11:15:29 PM","16","Microsoft-Windows-Kernel-General","Information","The access history in hive \??\C:\Users\snapgeist\AppData\Local\Packages\MicrosoftWindows.Client.WebExperience_cw5n1h2txyewy\Settings\settings.dat was cleared updating 3 keys and creating 1 modified pages."
+"509","11/26/2026 11:15:29 PM","10001","Microsoft-Windows-DistributedCOM","Error","Unable to start a DCOM Server: {6FA05A24-B1DF-4155-909E-7B424F2D2BB5} as Unavailable/Unavailable. The error:
+""2147943631""
+Happened while starting this command:
+""C:\Program Files\WindowsApps\Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe\WidgetService\WidgetService.exe"" -RegisterProcessAsComServer -Embedding"
+"508","11/26/2026 11:15:29 PM","10001","Microsoft-Windows-DistributedCOM","Error","Unable to start a DCOM Server: {740FE937-01F7-4482-AA62-C83F0AD3D6D0} as Unavailable/Unavailable. The error:
+""2147943631""
+Happened while starting this command:
+""C:\Program Files\WindowsApps\Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe\WidgetService\WidgetService.exe"" -RegisterProcessAsComServer -Embedding"
+"507","11/26/2026 11:15:28 PM","10001","Microsoft-Windows-DistributedCOM","Error","Unable to start a DCOM Server: {3E11DF0F-42EB-4747-9A35-802D98B5BCF0} as Unavailable/Unavailable. The error:
+""2147943631""
+Happened while starting this command:
+""C:\Program Files\WindowsApps\Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe\WidgetService\WidgetService.exe"" -RegisterProcessAsComServer -Embedding"
+"506","11/26/2026 11:15:27 PM","10001","Microsoft-Windows-DistributedCOM","Error","Unable to start a DCOM Server: {3E11DF0F-42EB-4747-9A35-802D98B5BCF0} as Unavailable/Unavailable. The error:
+""2147943631""
+Happened while starting this command:
+""C:\Program Files\WindowsApps\Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe\WidgetService\WidgetService.exe"" -RegisterProcessAsComServer -Embedding"
+"505","11/26/2026 11:15:27 PM","10001","Microsoft-Windows-DistributedCOM","Error","Unable to start a DCOM Server: {3E11DF0F-42EB-4747-9A35-802D98B5BCF0} as Unavailable/Unavailable. The error:
+""2147943631""
+Happened while starting this command:
+""C:\Program Files\WindowsApps\Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe\WidgetService\WidgetService.exe"" -RegisterProcessAsComServer -Embedding"
+"504","11/26/2026 11:15:27 PM","10001","Microsoft-Windows-DistributedCOM","Error","Unable to start a DCOM Server: {297FDBDE-595D-4083-82B1-768BEE65F6C9} as Unavailable/Unavailable. The error:
+""2147943631""
+Happened while starting this command:
+""C:\Program Files\WindowsApps\Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe\WidgetService\WidgetService.exe"" -RegisterProcessAsComServer -Embedding"
+"503","11/26/2026 11:15:22 PM","10001","Microsoft-Windows-DistributedCOM","Error","Unable to start a DCOM Server: {6FA05A24-B1DF-4155-909E-7B424F2D2BB5} as Unavailable/Unavailable. The error:
+""2147943631""
+Happened while starting this command:
+""C:\Program Files\WindowsApps\Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe\WidgetService\WidgetService.exe"" -RegisterProcessAsComServer -Embedding"
+"502","11/26/2026 11:15:22 PM","10001","Microsoft-Windows-DistributedCOM","Error","Unable to start a DCOM Server: {740FE937-01F7-4482-AA62-C83F0AD3D6D0} as Unavailable/Unavailable. The error:
+""2147943631""
+Happened while starting this command:
+""C:\Program Files\WindowsApps\Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe\WidgetService\WidgetService.exe"" -RegisterProcessAsComServer -Embedding"
+"501","11/26/2026 11:15:20 PM","10001","Microsoft-Windows-DistributedCOM","Error","Unable to start a DCOM Server: {3E11DF0F-42EB-4747-9A35-802D98B5BCF0} as Unavailable/Unavailable. The error:
+""2147943631""
+Happened while starting this command:
+""C:\Program Files\WindowsApps\Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe\WidgetService\WidgetService.exe"" -RegisterProcessAsComServer -Embedding"
+"500","11/26/2026 11:15:20 PM","10001","Microsoft-Windows-DistributedCOM","Error","Unable to start a DCOM Server: {3E11DF0F-42EB-4747-9A35-802D98B5BCF0} as Unavailable/Unavailable. The error:
+""2147943631""
+Happened while starting this command:
+""C:\Program Files\WindowsApps\Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe\WidgetService\WidgetService.exe"" -RegisterProcessAsComServer -Embedding"
+"499","11/26/2026 11:15:20 PM","10001","Microsoft-Windows-DistributedCOM","Error","Unable to start a DCOM Server: {3E11DF0F-42EB-4747-9A35-802D98B5BCF0} as Unavailable/Unavailable. The error:
+""2147943631""
+Happened while starting this command:
+""C:\Program Files\WindowsApps\Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe\WidgetService\WidgetService.exe"" -RegisterProcessAsComServer -Embedding"
+"498","11/26/2026 11:15:20 PM","10001","Microsoft-Windows-DistributedCOM","Error","Unable to start a DCOM Server: {297FDBDE-595D-4083-82B1-768BEE65F6C9} as Unavailable/Unavailable. The error:
+""2147943631""
+Happened while starting this command:
+""C:\Program Files\WindowsApps\Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe\WidgetService\WidgetService.exe"" -RegisterProcessAsComServer -Embedding"
+"497","11/26/2026 11:13:18 PM","7040","Service Control Manager","Information","The start type of the Program Compatibility Assistant Service service was changed from demand start to auto start."
+"496","11/26/2026 11:00:29 PM","10016","Microsoft-Windows-DistributedCOM","Warning","The application-specific permission settings do not grant Local Launch permission for the COM Server application with CLSID 
+Windows.SecurityCenter.SecurityAppBroker
+ and APPID 
+Unavailable
+ to the user NT AUTHORITY\SYSTEM SID (S-1-5-18) from address LocalHost (Using LRPC) running in the application container Unavailable SID (Unavailable). This security permission can be modified using the Component Services administrative tool."
+"495","11/26/2026 11:00:29 PM","10016","Microsoft-Windows-DistributedCOM","Warning","The application-specific permission settings do not grant Local Launch permission for the COM Server application with CLSID 
+Windows.SecurityCenter.WscBrokerManager
+ and APPID 
+Unavailable
+ to the user NT AUTHORITY\SYSTEM SID (S-1-5-18) from address LocalHost (Using LRPC) running in the application container Unavailable SID (Unavailable). This security permission can be modified using the Component Services administrative tool."
+"494","11/26/2026 11:00:22 PM","16","Microsoft-Windows-Kernel-General","Information","The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.WidgetsPlatformRuntime_1.6.19.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages."
+"493","11/26/2026 11:00:01 PM","7022","Service Control Manager","Error","The Update Orchestrator Service service hung on starting."
+"492","11/26/2026 10:59:45 PM","566","Microsoft-Windows-Kernel-Power","Information","The system session has transitioned from 0 to 1.
+
+Reason SessionUnlock 
+
+BootId: 4"
+"491","11/26/2026 10:55:25 PM","7045","Service Control Manager","Information","A service was installed in the system.
+
+Service Name:  Microsoft Edge Elevation Service (MicrosoftEdgeElevationService)
+Service File Name:  ""C:\Program Files (x86)\Microsoft\Edge\Application\152.0.4191.66\elevation_service.exe""
+Service Type:  user mode service
+Service Start Type:  demand start
+Service Account:  LocalSystem"
+"490","11/26/2026 10:54:51 PM","10016","Microsoft-Windows-DistributedCOM","Warning","The application-specific permission settings do not grant Local Activation permission for the COM Server application with CLSID 
+{9EA82395-E31B-41CA-8DF7-EC1CEE7194DF}
+ and APPID 
+{2ED83BAA-B2FD-43B1-99BF-E6149C622692}
+ to the user NT AUTHORITY\NETWORK SERVICE SID (S-1-5-20) from address LocalHost (Using LRPC) running in the application container Unavailable SID (Unavailable). This security permission can be modified using the Component Services administrative tool."
+"489","11/26/2026 10:54:47 PM","10005","Microsoft-Windows-DistributedCOM","Error","DCOM got error ""1053"" attempting to start the service edgeupdate with arguments ""/comsvc"" in order to run the server:
+{CECDDD22-2E72-4832-9606-A9B0E5E344B2}"
+"488","11/26/2026 10:54:46 PM","7000","Service Control Manager","Error","The Microsoft Edge Update Service (edgeupdate) service failed to start due to the following error: 
+The service did not respond to the start or control request in a timely fashion."
+"487","11/26/2026 10:54:45 PM","7009","Service Control Manager","Error","A timeout was reached (30000 milliseconds) while waiting for the Microsoft Edge Update Service (edgeupdate) service to connect."
+"486","11/26/2026 10:54:23 PM","7022","Service Control Manager","Error","The Delivery Optimization service hung on starting."
+"485","11/26/2026 10:52:19 PM","7034","Service Control Manager","Error","The App Readiness service terminated unexpectedly.  It has done this 1 time(s)."
+"484","11/26/2026 10:50:10 PM","7001","Microsoft-Windows-Winlogon","Information","User Logon Notification for Customer Experience Improvement Program"
+"483","11/26/2026 10:49:50 PM","7026","Service Control Manager","Information","The following boot-start or system-start driver(s) did not load: 
+dam
+uiomap"
+"482","11/26/2026 10:48:58 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://+:10246/MDEServer/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"481","11/26/2026 10:48:58 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://+:10247/apps/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"480","11/26/2026 10:48:58 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://+:10243/WMPNSSv4/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"479","11/26/2026 10:48:58 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL https://+:10245/WMPNSSv4/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"478","11/26/2026 10:48:58 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://+:80/116B50EB-ECE2-41ac-8429-9F9E963361B7/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"477","11/26/2026 10:48:58 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL https://+:443/C574AC30-5794-4AEE-B1BB-6651C5315029/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"476","11/26/2026 10:48:58 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://+:80/0131501b-d67f-491b-9a40-c4bf27bcb4d4/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"475","11/26/2026 10:48:58 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL https://+:443/sra_{BA195980-CD49-458b-9E23-C84EE0ADCD75}/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"474","11/26/2026 10:48:58 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL https://+:3392/rdp/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"473","11/26/2026 10:48:58 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://+:5985/wsman/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"472","11/26/2026 10:48:58 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://+:47001/wsman/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"471","11/26/2026 10:48:58 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL https://+:5986/wsman/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"470","11/26/2026 10:48:58 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://*:2869/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"469","11/26/2026 10:48:58 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL https://*:5358/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"468","11/26/2026 10:48:58 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://+:80/Temporary_Listen_Addresses/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"467","11/26/2026 10:48:58 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://*:5357/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"466","11/26/2026 10:48:55 PM","51046","Microsoft-Windows-DHCPv6-Client","Information","DHCPv6 client service is started"
+"465","11/26/2026 10:48:55 PM","50036","Microsoft-Windows-Dhcp-Client","Information","DHCPv4 client service is started"
+"464","11/26/2026 10:48:55 PM","50103","Microsoft-Windows-Dhcp-Client","Information","DHCPv4 client registered for shutdown notification"
+"463","11/26/2026 10:48:55 PM","50036","Microsoft-Windows-Dhcp-Client","Information","DHCPv4 client service is started"
+"462","11/26/2026 10:48:44 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'bindflt' (10.0, ?2011?-?07?-?23T07:20:48.000000000Z) has successfully loaded and registered with Filter Manager."
+"461","11/26/2026 10:48:44 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'UCPD' (10.0, ?2104?-?11?-?24T15:34:34.000000000Z) has successfully loaded and registered with Filter Manager."
+"460","11/26/2026 10:48:44 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'storqosflt' (10.0, ?1989?-?03?-?28T03:25:35.000000000Z) has successfully loaded and registered with Filter Manager."
+"459","11/26/2026 10:48:43 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'UnionFS' (10.0, ?2053?-?03?-?31T08:44:17.000000000Z) has successfully loaded and registered with Filter Manager."
+"458","11/26/2026 10:48:43 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'CldFlt' (10.0, ?2079?-?01?-?29T19:04:50.000000000Z) has successfully loaded and registered with Filter Manager."
+"457","11/26/2026 10:48:43 PM","1","Microsoft-Windows-FilterManager","Information","File System Filter 'CldFlt' (Version 10.0, ?2079?-?01?-?29T19:04:50.000000000Z) unloaded successfully."
+"456","11/26/2026 10:48:43 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'CldFlt' (10.0, ?2079?-?01?-?29T19:04:50.000000000Z) has successfully loaded and registered with Filter Manager."
+"455","11/26/2026 10:48:43 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'luafv' (10.0, ?2057?-?12?-?24T13:49:34.000000000Z) has successfully loaded and registered with Filter Manager."
+"454","11/26/2026 10:48:43 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'wcifs' (10.0, ?2036?-?03?-?13T16:07:44.000000000Z) has successfully loaded and registered with Filter Manager."
+"453","11/26/2026 10:48:42 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'bfs' (10.0, ?2040?-?12?-?25T00:51:46.000000000Z) has successfully loaded and registered with Filter Manager."
+"452","11/26/2026 10:48:36 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'applockerfltr' (10.0, ?2013?-?12?-?30T14:16:50.000000000Z) has successfully loaded and registered with Filter Manager."
+"451","11/26/2026 10:48:01 PM","16983","Microsoft-Windows-Directory-Services-SAM","Information","The security account manager is now logging periodic summary events for remote clients that call legacy password change or set RPC methods.
+
+For more information please see https://go.microsoft.com/fwlink/?linkid=2150956.
+"
+"450","11/26/2026 10:48:01 PM","16977","Microsoft-Windows-Directory-Services-SAM","Information","The domain is configured with the following minimum password length-related settings.
+
+MinimumPasswordLength: 0
+
+RelaxMinimumPasswordLengthLimits: 0
+
+MinimumPasswordLengthAudit: -1
+
+For more information see https://go.microsoft.com/fwlink/?LinkId=2097191.
+"
+"449","11/26/2026 10:48:01 PM","16962","Microsoft-Windows-Directory-Services-SAM","Information","Remote calls to the SAM database are being restricted using the default security descriptor: O:SYG:SYD:(A;;RC;;;BA).
+For more information please see http://go.microsoft.com/fwlink/?LinkId=787651."
+"448","11/26/2026 10:48:01 PM","6166","LsaSrv","Information","Status of the machine credential:
+
+Credential Guard running: 0
+Group Policy configuration: 0
+Machine password source: 0
+IUM bound machine password validity: 0
+Machine certificate present: 0
+"
+"447","11/26/2026 10:47:58 PM","6156","LsaSrv","Information","Credential Guard auto enablement status.
+
+Hardware Requirements for Virtualization Based Security:	1
+Domain Joined:	0
+Azure AD Joined:	0
+ Licensed for Credential Guard:	0
+Domain Controller:	0"
+"446","11/26/2026 10:47:57 PM","12","Microsoft-Windows-Wininit","Information","LSASS.exe was started as a protected process with level: 4."
+"445","11/26/2026 10:47:57 PM","14","Microsoft-Windows-Wininit","Information","Credential Guard configuration:
+
+Registry Configuration: 0x0
+Test Configuration: 0
+Auto Enablement: 0"
+"444","11/26/2026 10:47:56 PM","23","Microsoft-Windows-Wininit","Information","Boot App Anti-Rollback: Initialize Completed with status:
+HRESULT: The operation completed successfully.
+New timer needed: false
+New timer waiting for system update completion: false
+Previous latch timer exists but disabled by registry: false
+"
+"443","11/26/2026 10:47:56 PM","25","Microsoft-Windows-Wininit","Information","Boot App Anti-Rollback: Previous timer resumed with status:
+
+HRESULT: The operation completed successfully.
+Previous timer present: false
+Start time: ?1601?-?01?-?01T00:00:00.000000000Z
+Grace period: 0
+Attempted recovery enforcement succeeded: false
+"
+"442","11/26/2026 10:47:56 PM","19","Microsoft-Windows-Wininit","Information","Virtualization Based Security new timer creation status
+
+HRESULT: The operation completed successfully.
+New latch timer needed: false
+New latch timer waiting for system update completion: false
+Previous latch timer exists but disabled by registry: false
+Policy file exists: false
+"
+"441","11/26/2026 10:47:52 PM","24","Microsoft-Windows-Kernel-General","Information","The time zone information was refreshed with exit reason 0. Current time zone bias is 480."
+"440","11/26/2026 10:47:44 PM","98","Microsoft-Windows-Ntfs","Information","Volume \\?\Volume{ba4c05e3-be90-495a-a409-52a3adbc621e} (\Device\HarddiskVolume4) is healthy.  No action is needed."
+"439","11/26/2026 10:47:38 PM","521","Microsoft-Windows-Kernel-Power","Information","Active battery count change."
+"438","11/26/2026 10:47:38 PM","521","Microsoft-Windows-Kernel-Power","Information","Active battery count change."
+"437","11/26/2026 10:47:38 PM","55","Microsoft-Windows-Kernel-Processor-Power","Information","Processor 0 in group 0 exposes the following power management capabilities:
+
+Idle state type: ACPI Idle (C) States (1 state(s))
+
+Performance state type: None
+Nominal Frequency (MHz): 2918
+Maximum performance percentage: 100
+Minimum performance percentage: 100
+Minimum throttle percentage: 100"
+"436","11/26/2026 10:47:38 PM","172","Microsoft-Windows-Kernel-Power","Information","Connectivity state in standby: Disconnected, Reason: NIC compliance"
+"435","11/26/2026 10:47:37 PM","41","Microsoft-Windows-Kernel-Power","Critical","The system has rebooted without cleanly shutting down first. This error could be caused if the system stopped responding, crashed, or lost power unexpectedly."
+"434","11/26/2026 10:47:37 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'npsvctrig' (10.0, ?1978?-?05?-?14T01:13:30.000000000Z) has successfully loaded and registered with Filter Manager."
+"433","11/26/2026 10:47:36 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'FileCrypt' (10.0, ?2075?-?08?-?31T14:07:07.000000000Z) has successfully loaded and registered with Filter Manager."
+"432","11/26/2026 10:47:35 PM","98","Microsoft-Windows-Ntfs","Information","Volume C: (\Device\HarddiskVolume3) is healthy.  No action is needed."
+"431","11/26/2026 10:47:30 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'WdFilter' (10.0, ?2028?-?06?-?06T01:57:32.000000000Z) has successfully loaded and registered with Filter Manager."
+"430","11/26/2026 10:47:30 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'Wof' (10.0, ?2010?-?05?-?10T00:46:27.000000000Z) has successfully loaded and registered with Filter Manager."
+"429","11/26/2026 10:47:30 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'FileInfo' (10.0, ?2093?-?04?-?01T17:29:43.000000000Z) has successfully loaded and registered with Filter Manager."
+"428","11/26/2026 10:47:28 PM","16","Microsoft-Windows-HAL","Information","IOMMU fault reporting has been initialized."
+"427","11/26/2026 10:47:28 PM","20","Microsoft-Windows-Kernel-General","Information","The leap second configuration has been updated.
+Reason: Leap second data initialized from registry during boot
+Leap seconds enabled: true
+New leap second count: 0
+Old leap second count: 0"
+"426","11/26/2026 10:47:28 PM","32","Microsoft-Windows-Kernel-Boot","Information","The bootmgr spent 0 ms waiting for user input."
+"425","11/26/2026 10:47:28 PM","18","Microsoft-Windows-Kernel-Boot","Information","There are 0x1 boot options on this system."
+"424","11/26/2026 10:47:28 PM","27","Microsoft-Windows-Kernel-Boot","Information","The boot type was 0x0."
+"423","11/26/2026 10:47:28 PM","25","Microsoft-Windows-Kernel-Boot","Information","The boot menu policy was 0x1."
+"422","11/26/2026 10:47:28 PM","238","Microsoft-Windows-Kernel-Boot","Information","EFI time zone bias: 2047. Daylight flags: 0. Firmware time: ?2026?-?11?-?26T19:47:18.000000000Z."
+"421","11/26/2026 10:47:28 PM","20","Microsoft-Windows-Kernel-Boot","Information","The last shutdown's success status was false. The last boot's success status was true."
+"420","11/26/2026 10:47:28 PM","153","Microsoft-Windows-Kernel-Boot","Information","Virtualization-based security (policies: 0) is disabled."
+"419","11/26/2026 10:47:28 PM","25","Microsoft-Windows-Kernel-General","Information","The system time was initialized to ?2026?-?11?-?27T03:47:26.500000000Z. 
+
+Loader time: ?2026?-?11?-?27T03:47:18.000000000Z
+Internal boot flags: 0x2
+HAL RTC error code: 0x0
+RTC time is in UTC: false
+Soft boot: false
+Success: true
+Phase: 0"
+"418","11/26/2026 10:47:28 PM","12","Microsoft-Windows-Kernel-General","Information","The operating system started at system time ?2026?-?11?-?27T03:47:26.500000000Z."
+"417","11/26/2026 10:48:51 PM","6013","EventLog","Information","The system uptime is 85 seconds."
+"416","11/26/2026 10:48:51 PM","6005","EventLog","Information","The Event log service was started."
+"415","11/26/2026 10:48:51 PM","6009","EventLog","Information","Microsoft (R) Windows (R) 10.00. 26300  Multiprocessor Free."
+"414","11/26/2026 10:48:51 PM","6008","EventLog","Error","The previous system shutdown at 7:17:32 PM on ?11/?26/?2026 was unexpected."
+"413","11/26/2026 10:27:28 PM","7000","Service Control Manager","Error","The Software Protection service failed to start due to the following error: 
+The service did not respond to the start or control request in a timely fashion."
+"412","11/26/2026 10:27:28 PM","7009","Service Control Manager","Error","A timeout was reached (30000 milliseconds) while waiting for the Software Protection service to connect."
+"411","11/26/2026 10:25:14 PM","16","Microsoft-Windows-Kernel-General","Information","The access history in hive \??\C:\Users\snapgeist\AppData\Local\Packages\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\Settings\settings.dat was cleared updating 3 keys and creating 1 modified pages."
+"410","11/26/2026 10:25:02 PM","16","Microsoft-Windows-Kernel-General","Information","The access history in hive \??\C:\Users\snapgeist\AppData\Local\Packages\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\Settings\settings.dat was cleared updating 3 keys and creating 1 modified pages."
+"409","11/26/2026 10:24:39 PM","10016","Microsoft-Windows-DistributedCOM","Warning","The application-specific permission settings do not grant Local Activation permission for the COM Server application with CLSID 
+{9EA82395-E31B-41CA-8DF7-EC1CEE7194DF}
+ and APPID 
+{2ED83BAA-B2FD-43B1-99BF-E6149C622692}
+ to the user NT AUTHORITY\NETWORK SERVICE SID (S-1-5-20) from address LocalHost (Using LRPC) running in the application container Unavailable SID (Unavailable). This security permission can be modified using the Component Services administrative tool."
+"408","11/26/2026 10:24:11 PM","10010","Microsoft-Windows-DistributedCOM","Error","The server {C980E4C2-C178-4572-935D-A8A429884806} did not register with DCOM within the required timeout."
+"407","11/26/2026 10:23:32 PM","7022","Service Control Manager","Error","The Delivery Optimization service hung on starting."
+"406","11/26/2026 10:22:11 PM","7034","Service Control Manager","Error","The App Readiness service terminated unexpectedly.  It has done this 1 time(s)."
+"405","11/26/2026 10:19:15 PM","7001","Microsoft-Windows-Winlogon","Information","User Logon Notification for Customer Experience Improvement Program"
+"404","11/26/2026 10:18:52 PM","7026","Service Control Manager","Information","The following boot-start or system-start driver(s) did not load: 
+dam
+uiomap"
+"403","11/26/2026 10:18:50 PM","7000","Service Control Manager","Error","The edgeupdate service failed to start due to the following error: 
+The service did not respond to the start or control request in a timely fashion."
+"402","11/26/2026 10:18:50 PM","7009","Service Control Manager","Error","A timeout was reached (45000 milliseconds) while waiting for the edgeupdate service to connect."
+"401","11/26/2026 10:17:43 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://+:10246/MDEServer/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"400","11/26/2026 10:17:43 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://+:10247/apps/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"399","11/26/2026 10:17:43 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://+:10243/WMPNSSv4/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"398","11/26/2026 10:17:43 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL https://+:10245/WMPNSSv4/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"397","11/26/2026 10:17:43 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://+:80/116B50EB-ECE2-41ac-8429-9F9E963361B7/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"396","11/26/2026 10:17:43 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL https://+:443/C574AC30-5794-4AEE-B1BB-6651C5315029/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"395","11/26/2026 10:17:43 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://+:80/0131501b-d67f-491b-9a40-c4bf27bcb4d4/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"394","11/26/2026 10:17:43 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL https://+:443/sra_{BA195980-CD49-458b-9E23-C84EE0ADCD75}/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"393","11/26/2026 10:17:43 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL https://+:3392/rdp/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"392","11/26/2026 10:17:43 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://+:5985/wsman/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"391","11/26/2026 10:17:43 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://+:47001/wsman/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"390","11/26/2026 10:17:43 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL https://+:5986/wsman/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"389","11/26/2026 10:17:43 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://*:2869/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"388","11/26/2026 10:17:43 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL https://*:5358/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"387","11/26/2026 10:17:43 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://+:80/Temporary_Listen_Addresses/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"386","11/26/2026 10:17:43 PM","112","Microsoft-Windows-HttpService","Information","Attempted to reserve URL http://*:5357/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18"
+"385","11/26/2026 10:17:42 PM","51046","Microsoft-Windows-DHCPv6-Client","Information","DHCPv6 client service is started"
+"384","11/26/2026 10:17:40 PM","50036","Microsoft-Windows-Dhcp-Client","Information","DHCPv4 client service is started"
+"383","11/26/2026 10:17:40 PM","50103","Microsoft-Windows-Dhcp-Client","Information","DHCPv4 client registered for shutdown notification"
+"382","11/26/2026 10:17:40 PM","50036","Microsoft-Windows-Dhcp-Client","Information","DHCPv4 client service is started"
+"381","11/26/2026 10:17:20 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'bindflt' (10.0, ?2011?-?07?-?23T07:20:48.000000000Z) has successfully loaded and registered with Filter Manager."
+"380","11/26/2026 10:17:19 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'UCPD' (10.0, ?2104?-?11?-?24T15:34:34.000000000Z) has successfully loaded and registered with Filter Manager."
+"379","11/26/2026 10:17:19 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'storqosflt' (10.0, ?1989?-?03?-?28T03:25:35.000000000Z) has successfully loaded and registered with Filter Manager."
+"378","11/26/2026 10:17:19 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'CldFlt' (10.0, ?2079?-?01?-?29T19:04:50.000000000Z) has successfully loaded and registered with Filter Manager."
+"377","11/26/2026 10:17:19 PM","1","Microsoft-Windows-FilterManager","Information","File System Filter 'CldFlt' (Version 10.0, ?2079?-?01?-?29T19:04:50.000000000Z) unloaded successfully."
+"376","11/26/2026 10:17:19 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'CldFlt' (10.0, ?2079?-?01?-?29T19:04:50.000000000Z) has successfully loaded and registered with Filter Manager."
+"375","11/26/2026 10:17:19 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'UnionFS' (10.0, ?2053?-?03?-?31T08:44:17.000000000Z) has successfully loaded and registered with Filter Manager."
+"374","11/26/2026 10:17:18 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'wcifs' (10.0, ?2036?-?03?-?13T16:07:44.000000000Z) has successfully loaded and registered with Filter Manager."
+"373","11/26/2026 10:17:18 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'luafv' (10.0, ?2057?-?12?-?24T13:49:34.000000000Z) has successfully loaded and registered with Filter Manager."
+"372","11/26/2026 10:17:18 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'bfs' (10.0, ?2040?-?12?-?25T00:51:46.000000000Z) has successfully loaded and registered with Filter Manager."
+"371","11/26/2026 10:17:12 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'applockerfltr' (10.0, ?2013?-?12?-?30T14:16:50.000000000Z) has successfully loaded and registered with Filter Manager."
+"370","11/26/2026 10:16:01 PM","16983","Microsoft-Windows-Directory-Services-SAM","Information","The security account manager is now logging periodic summary events for remote clients that call legacy password change or set RPC methods.
+
+For more information please see https://go.microsoft.com/fwlink/?linkid=2150956.
+"
+"369","11/26/2026 10:16:01 PM","16977","Microsoft-Windows-Directory-Services-SAM","Information","The domain is configured with the following minimum password length-related settings.
+
+MinimumPasswordLength: 0
+
+RelaxMinimumPasswordLengthLimits: 0
+
+MinimumPasswordLengthAudit: -1
+
+For more information see https://go.microsoft.com/fwlink/?LinkId=2097191.
+"
+"368","11/26/2026 10:16:01 PM","16962","Microsoft-Windows-Directory-Services-SAM","Information","Remote calls to the SAM database are being restricted using the default security descriptor: O:SYG:SYD:(A;;RC;;;BA).
+For more information please see http://go.microsoft.com/fwlink/?LinkId=787651."
+"367","11/26/2026 10:16:01 PM","6166","LsaSrv","Information","Status of the machine credential:
+
+Credential Guard running: 0
+Group Policy configuration: 0
+Machine password source: 0
+IUM bound machine password validity: 0
+Machine certificate present: 0
+"
+"366","11/26/2026 10:15:58 PM","6156","LsaSrv","Information","Credential Guard auto enablement status.
+
+Hardware Requirements for Virtualization Based Security:	1
+Domain Joined:	0
+Azure AD Joined:	0
+ Licensed for Credential Guard:	0
+Domain Controller:	0"
+"365","11/26/2026 10:15:57 PM","12","Microsoft-Windows-Wininit","Information","LSASS.exe was started as a protected process with level: 4."
+"364","11/26/2026 10:15:57 PM","14","Microsoft-Windows-Wininit","Information","Credential Guard configuration:
+
+Registry Configuration: 0x0
+Test Configuration: 0
+Auto Enablement: 0"
+"363","11/26/2026 10:15:55 PM","23","Microsoft-Windows-Wininit","Information","Boot App Anti-Rollback: Initialize Completed with status:
+HRESULT: The operation completed successfully.
+New timer needed: false
+New timer waiting for system update completion: false
+Previous latch timer exists but disabled by registry: false
+"
+"362","11/26/2026 10:15:55 PM","25","Microsoft-Windows-Wininit","Information","Boot App Anti-Rollback: Previous timer resumed with status:
+
+HRESULT: The operation completed successfully.
+Previous timer present: false
+Start time: ?1601?-?01?-?01T00:00:00.000000000Z
+Grace period: 0
+Attempted recovery enforcement succeeded: false
+"
+"361","11/26/2026 10:15:55 PM","19","Microsoft-Windows-Wininit","Information","Virtualization Based Security new timer creation status
+
+HRESULT: The operation completed successfully.
+New latch timer needed: false
+New latch timer waiting for system update completion: false
+Previous latch timer exists but disabled by registry: false
+Policy file exists: false
+"
+"360","11/26/2026 10:15:52 PM","24","Microsoft-Windows-Kernel-General","Information","The time zone information was refreshed with exit reason 0. Current time zone bias is 480."
+"359","11/26/2026 10:15:48 PM","98","Microsoft-Windows-Ntfs","Information","Volume \\?\Volume{ba4c05e3-be90-495a-a409-52a3adbc621e} (\Device\HarddiskVolume4) is healthy.  No action is needed."
+"358","11/26/2026 10:15:43 PM","521","Microsoft-Windows-Kernel-Power","Information","Active battery count change."
+"357","11/26/2026 10:15:43 PM","55","Microsoft-Windows-Kernel-Processor-Power","Information","Processor 0 in group 0 exposes the following power management capabilities:
+
+Idle state type: ACPI Idle (C) States (1 state(s))
+
+Performance state type: None
+Nominal Frequency (MHz): 2918
+Maximum performance percentage: 100
+Minimum performance percentage: 100
+Minimum throttle percentage: 100"
+"356","11/26/2026 10:15:42 PM","172","Microsoft-Windows-Kernel-Power","Information","Connectivity state in standby: Disconnected, Reason: NIC compliance"
+"355","11/26/2026 10:15:42 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'npsvctrig' (10.0, ?1978?-?05?-?14T01:13:30.000000000Z) has successfully loaded and registered with Filter Manager."
+"354","11/26/2026 10:15:41 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'FileCrypt' (10.0, ?2075?-?08?-?31T14:07:07.000000000Z) has successfully loaded and registered with Filter Manager."
+"353","11/26/2026 10:15:40 PM","98","Microsoft-Windows-Ntfs","Information","Volume C: (\Device\HarddiskVolume3) is healthy.  No action is needed."
+"352","11/26/2026 10:15:39 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'WdFilter' (10.0, ?2028?-?06?-?06T01:57:32.000000000Z) has successfully loaded and registered with Filter Manager."
+"351","11/26/2026 10:15:39 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'Wof' (10.0, ?2010?-?05?-?10T00:46:27.000000000Z) has successfully loaded and registered with Filter Manager."
+"350","11/26/2026 10:15:39 PM","6","Microsoft-Windows-FilterManager","Information","File System Filter 'FileInfo' (10.0, ?2093?-?04?-?01T17:29:43.000000000Z) has successfully loaded and registered with Filter Manager."
+"349","11/26/2026 10:15:37 PM","16","Microsoft-Windows-HAL","Information","IOMMU fault reporting has been initialized."
+"348","11/26/2026 10:15:37 PM","20","Microsoft-Windows-Kernel-General","Information","The leap second configuration has been updated.
+Reason: Leap second data initialized from registry during boot
+Leap seconds enabled: true
+New leap second count: 0
+Old leap second count: 0"
+"347","11/26/2026 10:15:37 PM","32","Microsoft-Windows-Kernel-Boot","Information","The bootmgr spent 0 ms waiting for user input."
+"346","11/26/2026 10:15:37 PM","18","Microsoft-Windows-Kernel-Boot","Information","There are 0x1 boot options on this system."
+"345","11/26/2026 10:15:37 PM","27","Microsoft-Windows-Kernel-Boot","Information","The boot type was 0x0."
+"344","11/26/2026 10:15:37 PM","25","Microsoft-Windows-Kernel-Boot","Information","The boot menu policy was 0x1."
+"343","11/26/2026 10:15:37 PM","238","Microsoft-Windows-Kernel-Boot","Information","EFI time zone bias: 2047. Daylight flags: 0. Firmware time: ?2026?-?11?-?26T19:15:28.000000000Z."
+"342","11/26/2026 10:15:37 PM","20","Microsoft-Windows-Kernel-Boot","Information","The last shutdown's success status was true. The last boot's success status was true."
+"341","11/26/2026 10:15:37 PM","153","Microsoft-Windows-Kernel-Boot","Information","Virtualization-based security (policies: 0) is disabled."
+"340","11/26/2026 10:15:37 PM","25","Microsoft-Windows-Kernel-General","Information","The system time was initialized to ?2026?-?11?-?27T03:15:35.500000000Z. 
+
+Loader time: ?2026?-?11?-?27T03:15:28.000000000Z
+Internal boot flags: 0x2
+HAL RTC error code: 0x0
+RTC time is in UTC: false
+Soft boot: false
+Success: true
+Phase: 0"
+"339","11/26/2026 10:15:37 PM","12","Microsoft-Windows-Kernel-General","Information","The operating system started at system time ?2026?-?11?-?27T03:15:35.500000000Z."
+"338","11/26/2026 6:23:39 PM","13","Microsoft-Windows-Kernel-General","Information","The operating system is shutting down at system time ?2026?-?11?-?26T23:23:39.554058600Z."
+"337","11/26/2026 6:23:39 PM","577","Microsoft-Windows-Kernel-Power","Information","The system has prepared for a system initiated reboot from Active."
+"336","11/26/2026 6:23:34 PM","109","Microsoft-Windows-Kernel-Power","Information","The kernel power manager has initiated a shutdown transition.
+
+Action: Power Action Shutdown 
+Event Code: 0x0 
+Reason: Kernel API"
+"335","11/26/2026 10:17:30 PM","6013","EventLog","Information","The system uptime is 114 seconds."
+"334","11/26/2026 10:17:30 PM","6005","EventLog","Information","The Event log service was started."
+"333","11/26/2026 10:17:30 PM","6009","EventLog","Information","Microsoft (R) Windows (R) 10.00. 26300  Multiprocessor Free."

@@ -1,0 +1,2 @@
+# Qualification evidence is a record: keep bytes exactly as hashed in SHA256SUMS.txt
+docs/qualification/** -text

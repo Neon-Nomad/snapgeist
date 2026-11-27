@@ -45,7 +45,7 @@ try {
     if (Test-VhdxAttached $SourceVhd) { throw 'The SOURCE disk is attached; refusing to attach the restored disk alongside it (identical GUIDs)' }
     if (-not $proof.SystemLogLastRecordIdAtRestore) { throw 'proof-data.json lacks SystemLogLastRecordIdAtRestore (rerun script A)' }
     $results['restored_vm_shut_down'] = [bool]$boot.ShutdownUtc
-    $results['restored_vm_shutdown_was_clean_info'] = "$(-not $boot.ShutdownWasForced)"
+    $results['restored_vm_powered_off_by_windows_not_forced'] = ($boot.ShutdownWasForced -eq $false)
     $results['boot_screenshots_info'] = "$(@($boot.Screenshots).Count)"
     $osDisk = (Get-Partition -DriveLetter ($env:SystemDrive.TrimEnd(':')) | Get-Disk).Number
 
@@ -68,6 +68,10 @@ try {
     $eval = Test-BootEvents $events $afterRecordId
     $results['windows_started_after_restore'] = $eval.Started
     $results['windows_first_start_record_info'] = "$($eval.FirstStartRecordId)"
+    $results['windows_last_start_record_info'] = "$($eval.LastStartRecordId)"
+    $results['windows_start_count_info'] = "$($eval.StartCount)"
+    $results['forced_power_offs_logged_info'] = "$($eval.UnexpectedShutdowns)"
+    $results['records_before_first_start_info'] = "$($eval.RecordsBeforeFirstStart)"
     $results['windows_clean_shutdown_after_start'] = $eval.CleanShutdown
     $results['no_filesystem_or_disk_errors_after_restore'] = (@($eval.DiskErrors).Count -eq 0)
 } finally {

@@ -1,0 +1,18 @@
+{
+    "VmName":  "Snapgeist-BootProof-Source-0ba8a836",
+    "WorkDir":  "<repo>\\e2e-whole-disk-sandbox\\bootproof-20261126T122833",
+    "VhdPath":  "<repo>\\e2e-whole-disk-sandbox\\bootproof-20261126T122833\\source.vhd",
+    "IsoPath":  "<downloads>\\Windows11_Client_x64_en-us_26300_9457.iso",
+    "IsoSha256":  "BD4307DF32BC8AF33B39CCECB1174AEB345386630F89A2B86C7A4E36B55EA650",
+    "ImageIndex":  6,
+    "ImageName":  "Windows 11 Pro",
+    "Cpus":  1,
+    "Tpm":  "none",
+    "AnswerFile":  "<repo>\\e2e-whole-disk-sandbox\\bootproof-20261126T122833\\unattended\\autounattend.xml",
+    "PreparedUtc":  "2026-11-26T17:28:33.9060166Z",
+    "CpuNote":  "2 CPUs gave a 0x0 display on this Hyper-V-backed host (screenshot error E_INVALIDARG); restarted with 1 CPU before setup began.",
+    "AppliedUtc":  "2026-11-26T19:25:21.2293211Z",
+    "InstallMethod":  "dism-apply + bcdboot + first-boot unattend",
+    "StartedUtc":  "2026-11-26T19:26:24.3219641Z",
+    "InstalledUtc":  "2026-11-26T20:24:12.6875433Z"
+}

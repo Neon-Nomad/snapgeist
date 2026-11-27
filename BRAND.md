@@ -105,7 +105,7 @@ Advertise only what has passed its release qualification gate (PRODUCT.md, share
 | Rescue USB / NVMe / RST support | The rescue-media gate passes on real hardware |
 | Drive health | The drive-health acceptance criteria pass |
 
-The concept sheet's "Disk Imaging" and "System Recovery" badges are therefore **not yet usable**.
+Whole-system recovery qualification passed on 2026-11-26 in a virtual machine ([QUALIFICATION.md](QUALIFICATION.md)). The "Disk Imaging" and "System Recovery" claims may now be used, provided any detailed claim stays within the tested scope and does not imply physical-hardware, NVMe/RST or BitLocker support. "Verified" or "boot-tested backups" still waits for Proof of Restore inside the product.
 
 ## 7. Priority
 

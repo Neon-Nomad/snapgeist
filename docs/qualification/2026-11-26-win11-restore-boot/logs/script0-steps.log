@@ -1,0 +1,9 @@
+Verifying the Windows ISO and edition
+Partitioning the blank source disk
+Applying Windows 11 Pro to C: (DISM, several minutes)
+  dism-apply exit 0
+Writing boot files to the ESP (bcdboot, documented drive-letter form)
+  bcdboot-image exit -1058471934
+  bcdboot-host exit 0
+Placing WinRE on the recovery partition and writing the first-boot answer file
+  reagentc exit 0

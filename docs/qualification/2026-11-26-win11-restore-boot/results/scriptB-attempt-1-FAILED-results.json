@@ -1,0 +1,14 @@
+{
+    "restored_vm_shut_down":  true,
+    "restored_vm_shutdown_was_clean_info":  "False",
+    "boot_screenshots_info":  "32",
+    "test_file_intact_small-1MB.bin":  true,
+    "test_file_intact_medium-50MB.bin":  true,
+    "test_file_intact_large-200MB.bin":  true,
+    "first_sign_in_marker_present":  true,
+    "backup_privilege_enabled":  true,
+    "windows_started_after_restore":  true,
+    "windows_first_start_record_info":  "339",
+    "windows_clean_shutdown_after_start":  false,
+    "no_filesystem_or_disk_errors_after_restore":  true
+}

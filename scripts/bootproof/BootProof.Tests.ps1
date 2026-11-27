@@ -157,6 +157,34 @@ Describe 'Boot event evaluation (by event record number, never by clock)' {
         $r = Test-BootEvents @((E 1001 12 $kg), (E 1002 55 'Ntfs' 2), (E 1003 13 $kg)) 1000
         $r.Pass | Should Be $false; @($r.DiskErrors).Count | Should Be 1
     }
+    It 'requires the LAST restored session to end in a clean shutdown' {
+        $r = Test-BootEvents @((E 1001 12 $kg), (E 1050 13 $kg), (E 1060 12 $kg)) 1000
+        $r.CleanShutdown | Should Be $false; $r.Pass | Should Be $false; $r.StartCount | Should Be 2
+    }
+    It 'passes a clean second boot after a forced-off first boot, and reports the forced power-off' {
+        $r = Test-BootEvents @((E 1001 12 $kg), (E 1060 12 $kg), (E 1061 41 $kp 1), (E 1090 13 $kg)) 1000
+        $r.Pass | Should Be $true; $r.LastStartRecordId | Should Be 1060; $r.UnexpectedShutdowns | Should Be 1
+    }
+    It 'counts records written before the first restored start (e.g. the source session''s deferred shutdown events)' {
+        $r = Test-BootEvents @((E 1001 109 $kp), (E 1002 13 $kg), (E 1003 12 $kg), (E 1010 13 $kg)) 1000
+        $r.Pass | Should Be $true; $r.RecordsBeforeFirstStart | Should Be 2; $r.FirstStartRecordId | Should Be 1003
+    }
+    It 'accepts EventLog 6006, written live during an orderly shutdown (13/109 only reach the log on the next boot)' {
+        $r = Test-BootEvents @((E 1001 12 $kg), (E 1100 6006 'EventLog')) 1000
+        $r.CleanShutdown | Should Be $true; $r.Pass | Should Be $true
+    }
+    It 'ignores an EventLog 6006 that precedes the last start' {
+        (Test-BootEvents @((E 1001 12 $kg), (E 1100 6006 'EventLog'), (E 1101 12 $kg)) 1000).CleanShutdown | Should Be $false
+    }
+    It 'ignores a 6006 followed by a later event log service start (service restarted, not a shutdown)' {
+        (Test-BootEvents @((E 1001 6005 'EventLog'), (E 1002 12 $kg), (E 1050 6006 'EventLog'), (E 1060 6005 'EventLog')) 1000).CleanShutdown | Should Be $false
+    }
+    It 'accepts a 6006 that follows the session''s own service start' {
+        (Test-BootEvents @((E 1001 6005 'EventLog'), (E 1002 12 $kg), (E 1050 6006 'EventLog')) 1000).Pass | Should Be $true
+    }
+    It 'does not accept 6006 from another provider' {
+        (Test-BootEvents @((E 1001 12 $kg), (E 1100 6006 'SomethingElse')) 1000).CleanShutdown | Should Be $false
+    }
 }
 
 Describe 'VSS exclusions on a non-system volume' {
@@ -262,4 +290,38 @@ Describe 'Static analysis of the boot-proof scripts' {
 }
 } finally {
     Remove-Item -LiteralPath $Temp -Recurse -Force -ErrorAction SilentlyContinue
+}
+
+Describe 'Guest shutdown by keystrokes (VirtualBox ACPI button means sleep on this guest)' {
+    $plan = @(Get-GuestShutdownKeystrokes)
+    It 'opens the Run dialog with Win+R (make and break codes, Win released last)' {
+        $winR = $plan | Where-Object { $_.Name -eq 'open-run-dialog' }
+        ($winR.Args -join ' ') | Should Be 'keyboardputscancode e0 5b 13 93 e0 db'
+    }
+    It 'types exactly shutdown.exe /s /t 0' {
+        $typed = $plan | Where-Object { $_.Name -eq 'type-command' }
+        $typed.Args[0] | Should Be 'keyboardputstring'; $typed.Args[1] | Should Be 'shutdown.exe /s /t 0'
+    }
+    It 'wakes the display first and presses Enter last' {
+        $plan[0].Name | Should Be 'wake-display'; $plan[$plan.Count - 1].Name | Should Be 'press-enter'
+        ($plan[$plan.Count - 1].Args -join ' ') | Should Be 'keyboardputscancode 1c 9c'
+    }
+    It 'pauses after every step so the guest can react' {
+        @($plan | Where-Object { $_.PauseSeconds -lt 1 }).Count | Should Be 0
+    }
+}
+
+Describe 'Desktop detection from screenshot sizes' {
+    It 'needs two consecutive large (detailed) screenshots' {
+        Test-DesktopVisible @(2367, 1298990) | Should Be $false
+        Test-DesktopVisible @(1298990, 1184233) | Should Be $true
+    }
+    It 'treats the sign-in screen (about 340 KB) and black screens as not the desktop' {
+        Test-DesktopVisible @(347352, 347309) | Should Be $false
+        Test-DesktopVisible @(4023, 2367) | Should Be $false
+    }
+    It 'returns false with fewer than two screenshots' {
+        Test-DesktopVisible @(1298990) | Should Be $false
+        Test-DesktopVisible @() | Should Be $false
+    }
 }

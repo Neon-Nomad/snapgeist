@@ -120,11 +120,28 @@ The desktop UI technology must be chosen to satisfy this requirement; see the op
 
 | Workstream | Status |
 | --- | --- |
-| Engineering | Whole-disk recovery qualification (current priority) |
+| Engineering | Whole-system recovery qualification **complete** (2026-11-26, [QUALIFICATION.md](QUALIFICATION.md)); WinPE rescue environment is the current milestone |
 | Branding | Direction approved ([BRAND.md](BRAND.md)); production assets pending |
 | Marketing | Organic growth strategy with a $0 advertising budget; claims limited by the release-gate rules in BRAND.md |
 
 Engineering qualification takes priority. Branding and marketing work proceed without displacing it.
+
+## Roadmap (owner decision, 2026-11-26)
+
+| Phase | Milestone |
+| --- | --- |
+| 1 | Whole-system recovery qualification: **complete** ([QUALIFICATION.md](QUALIFICATION.md)) |
+| 2 | WinPE rescue environment (current) |
+| 3 | SSD cloning and migration |
+| 4 | Windows-native desktop application, with drive health reporting built in as the interface develops |
+| 5 | Integrated drive health reporting |
+| 6 | Scheduling and retention management |
+| 7 | Integrated Proof of Restore |
+| 8 | Performance optimization (baseline: [performance-baseline.md](docs/qualification/2026-11-26-win11-restore-boot/performance-baseline.md)) |
+| 9 | Broader hardware qualification |
+| 10 | Public beta |
+
+Reliability is the competitive strategy. Recovering a computer that will not start comes before the desktop application, and the interface work starts before every backend feature is finished.
 
 ## Development priority (owner decision, 2026-11-26)
 

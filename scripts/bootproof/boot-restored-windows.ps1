@@ -11,7 +11,11 @@ grace period, recorded as such). The VM is unregistered afterwards; the disk and
 A screenshot is not proof of boot by itself: script B checks Windows' own event log on the restored disk.
 #>
 [CmdletBinding()]
-param([Parameter(Mandatory)][string]$State, [ValidateRange(2, 30)][int]$ObserveMinutes = 8, [ValidateRange(1, 15)][int]$ShutdownMinutes = 5)
+param([Parameter(Mandatory)][string]$State, [ValidateRange(2, 120)][int]$ObserveMinutes = 8, [ValidateRange(1, 30)][int]$ShutdownMinutes = 5,
+    [switch]$NewAttempt,   # boot again; the previous boot.json and screenshots are kept as boot-attempt-<n>
+    # AcpiButton: VirtualBox power button (this guest treats it as sleep). GuestCommand: wait for the desktop,
+    # then type shutdown.exe /s /t 0 into the Run dialog, as a person would.
+    [ValidateSet('AcpiButton', 'GuestCommand')][string]$ShutdownMethod = 'AcpiButton')
 $ErrorActionPreference = 'Stop'
 $VBox = 'C:\Program Files\Oracle\VirtualBox\VBoxManage.exe'
 Import-Module (Join-Path $PSScriptRoot 'BootProof.psm1') -Force
@@ -36,8 +40,20 @@ if (-not (Test-Path -LiteralPath $proofPath)) { throw "proof-data.json not found
 $proof = Get-Content -LiteralPath $proofPath -Raw | ConvertFrom-Json
 $restored = $proof.RestoredVhd
 if (-not (Test-Path -LiteralPath $restored)) { throw "Restored disk not found: $restored" }
-if (Test-Path -LiteralPath (Join-Path $work 'boot.json')) { throw 'This restored disk has already been booted (boot.json exists)' }
 if ((Get-VmState $srcState.VmName) -ne 'poweroff') { throw "Source VM $($srcState.VmName) must be powered off" }
+$prevBoot = Join-Path $work 'boot.json'
+if (Test-Path -LiteralPath $prevBoot) {
+    if (-not $NewAttempt) { throw 'This restored disk has already been booted (boot.json exists); pass -NewAttempt to keep that record and boot again' }
+    $n = 1; while (Test-Path -LiteralPath (Join-Path $work "boot-attempt-$n.json")) { $n++ }
+    $prevScreens = Join-Path $work 'boot-screens'
+    if (Test-Path -LiteralPath (Join-Path $work "boot-screens-attempt-$n")) { throw "boot-screens-attempt-$n already exists; refusing to nest or overwrite earlier evidence" }
+    $old = Get-Content -LiteralPath $prevBoot -Raw | ConvertFrom-Json
+    $old | Add-Member -NotePropertyName ScreenshotsMovedTo -NotePropertyValue (Join-Path $work "boot-screens-attempt-$n")
+    $old | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $work "boot-attempt-$n.json") -Encoding UTF8
+    if (Test-Path -LiteralPath $prevScreens) { Move-Item -LiteralPath $prevScreens -Destination (Join-Path $work "boot-screens-attempt-$n") }
+    Remove-Item -LiteralPath $prevBoot   # its content, plus where the screenshots went, is in boot-attempt-<n>.json
+    Write-Host "Previous boot record kept as boot-attempt-$n.json and boot-screens-attempt-$n"
+}
 
 $vm = New-BootProofVmName 'Restored'
 $screens = Join-Path $work 'boot-screens'
@@ -58,15 +74,38 @@ try {
     $record.StartedUtc = (Get-Date).ToUniversalTime().ToString('o')
     Write-Host "[$(Get-Date -Format HH:mm:ss)] Booting the restored disk in $vm; screenshots every 15 s for $ObserveMinutes minutes"
     $deadline = (Get-Date).AddMinutes($ObserveMinutes)
+    $sizes = New-Object Collections.Generic.List[long]
+    $record.ShutdownMethod = $ShutdownMethod
+    $record.DesktopDetected = $false
     while ((Get-Date) -lt $deadline) {
         Start-Sleep -Seconds 15
         if ((Get-VmState $vm) -ne 'running') { $record.UnexpectedStop = (Get-Date).ToUniversalTime().ToString('o'); break }
         $png = Join-Path $screens ("{0:yyyyMMddTHHmmss}.png" -f (Get-Date))
-        if ((Invoke-VBox @('controlvm', $vm, 'screenshotpng', $png) -AllowFailure).ExitCode -eq 0) { $shots.Add($png) }
+        if ((Invoke-VBox @('controlvm', $vm, 'screenshotpng', $png) -AllowFailure).ExitCode -eq 0) { $shots.Add($png); $sizes.Add((Get-Item -LiteralPath $png).Length) }
+        if ($ShutdownMethod -eq 'GuestCommand' -and (Test-DesktopVisible $sizes.ToArray())) {
+            $record.DesktopDetected = $true; $record.DesktopDetectedUtc = (Get-Date).ToUniversalTime().ToString('o')
+            Write-Host "[$(Get-Date -Format HH:mm:ss)] Desktop is up; letting it settle for 60 s"
+            Start-Sleep -Seconds 60
+            break
+        }
     }
 
-    Write-Host "[$(Get-Date -Format HH:mm:ss)] Pressing the ACPI power button"
-    if ((Get-VmState $vm) -eq 'running') { Invoke-VBox @('controlvm', $vm, 'acpipowerbutton') | Out-Null }
+    if ((Get-VmState $vm) -eq 'running') {
+        $record.ShutdownRequestedUtc = (Get-Date).ToUniversalTime().ToString('o')
+        if ($ShutdownMethod -eq 'AcpiButton') {
+            Write-Host "[$(Get-Date -Format HH:mm:ss)] Pressing the ACPI power button"
+            Invoke-VBox @('controlvm', $vm, 'acpipowerbutton') | Out-Null
+        } else {
+            Write-Host "[$(Get-Date -Format HH:mm:ss)] Typing shutdown.exe /s /t 0 into the Windows Run dialog"
+            foreach ($step in (Get-GuestShutdownKeystrokes)) {
+                Assert-OwnedVm $vm
+                Invoke-VBox (@('controlvm', $vm) + $step.Args) | Out-Null
+                Start-Sleep -Seconds $step.PauseSeconds
+                $png = Join-Path $screens ("{0:yyyyMMddTHHmmss}-{1}.png" -f (Get-Date), $step.Name)
+                if ((Invoke-VBox @('controlvm', $vm, 'screenshotpng', $png) -AllowFailure).ExitCode -eq 0) { $shots.Add($png) }
+            }
+        }
+    }
     $stopBy = (Get-Date).AddMinutes($ShutdownMinutes)
     while ((Get-Date) -lt $stopBy -and (Get-VmState $vm) -ne 'poweroff') { Start-Sleep -Seconds 5 }
     if ((Get-VmState $vm) -ne 'poweroff') {

@@ -50,10 +50,12 @@
 
 ## 3. Phased Roadmap
 
+> The milestone order set on 2026-11-26 is in [PRODUCT.md](PRODUCT.md#roadmap-owner-decision-2026-11-26): WinPE rescue, then SSD cloning, then the desktop application. Where the table below differs, PRODUCT.md takes precedence.
+
 | Phase | Milestone | Key Deliverables |
 |-------|-----------|------------------|
 | **P0** | Foundation & Scaffolding | Rust workspace, versioned `.adimg` format (v2), disk/VSS layer, CLI, MCP server |
-| **P0.5 (Current)** | Whole-disk correctness | Real disk geometry and identity, volume-to-partition mapping, non-destructive restore preflight |
+| **P0.5 (Complete)** | Whole-disk correctness and whole-system recovery qualification | Real disk geometry and identity, volume-to-partition mapping, non-destructive restore preflight; restored Windows 11 boot qualified 2026-11-26 ([QUALIFICATION.md](QUALIFICATION.md)) |
 | **P1** | Local Disk & File Backup + Detect | Windows `DeviceIoControl` + VSS snapshotter, smart sector copy, Zstd+BLAKE3+AEAD chunk store, schedule service; read-only SMART/NVMe drive health and health-driven protection recommendations (v1.0 requirement) |
 | **P2** | Recover & Move | Live disk-to-disk clone (including larger-to-smaller), file/folder browser & virtual drive mount (WinFsp), WinPE rescue USB builder |
 | **P3** | Prove & Defend | Automated QEMU/Hyper-V Proof-of-Boot with screenshot, ransomware bulk-change detector, alerts |

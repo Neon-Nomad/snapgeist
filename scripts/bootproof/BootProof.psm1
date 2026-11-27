@@ -169,14 +169,26 @@ function Compare-FileManifests($Source, $Restored, $Rules) {
 
 function Test-BootEvents($Events, [long]$AfterRecordId) {
     # Only events with a record number above $AfterRecordId were written after the restore: the guest's
-    # clock is never compared with the host's. A shutdown counts if it follows the first restored start:
-    # Kernel-General 13 (full shutdown) or Kernel-Power 109 (shutdown transition, incl. Fast Startup).
+    # clock is never compared with the host's. A shutdown counts if it follows the LAST restored start:
+    # EventLog 6006 (written live as the event log service stops during an orderly shutdown or restart), or
+    # Kernel-General 13 / Kernel-Power 109, which Windows only writes to the log during the NEXT boot.
     $after = @($Events | Where-Object { [long]$_.RecordId -gt $AfterRecordId } | Sort-Object { [long]$_.RecordId })
     $starts = @($after | Where-Object { $_.Id -eq 12 -and $_.ProviderName -eq 'Microsoft-Windows-Kernel-General' })
+    # The LAST restored session must end cleanly, so a forced-off session can never be hidden by an earlier
+    # clean one. The source session's own deferred 13/109 land after the baseline during the first restored
+    # boot, before its Kernel-General 12: they are counted as records before the first start, never used.
     $first = if ($starts.Count) { [long]$starts[0].RecordId } else { $null }
-    $shutdowns = @($after | Where-Object { $first -ne $null -and [long]$_.RecordId -gt $first -and (($_.Id -eq 13 -and $_.ProviderName -eq 'Microsoft-Windows-Kernel-General') -or ($_.Id -eq 109 -and $_.ProviderName -eq 'Microsoft-Windows-Kernel-Power')) })
+    $last = if ($starts.Count) { [long]$starts[$starts.Count - 1].RecordId } else { $null }
+    # A 6006 followed by a later 6005 is a service restart, not a shutdown.
+    $svcStarts = @($after | Where-Object { $_.Id -eq 6005 -and $_.ProviderName -eq 'EventLog' } | ForEach-Object { [long]$_.RecordId })
+    $lastSvcStart = if ($svcStarts.Count) { ($svcStarts | Measure-Object -Maximum).Maximum } else { 0 }
+    $shutdowns = @($after | Where-Object { $null -ne $last -and [long]$_.RecordId -gt $last -and (($_.Id -eq 13 -and $_.ProviderName -eq 'Microsoft-Windows-Kernel-General') -or ($_.Id -eq 109 -and $_.ProviderName -eq 'Microsoft-Windows-Kernel-Power') -or ($_.Id -eq 6006 -and $_.ProviderName -eq 'EventLog' -and [long]$_.RecordId -gt $lastSvcStart)) })
     $disk = @($after | Where-Object { @('Ntfs', 'Microsoft-Windows-Ntfs', 'disk') -contains $_.ProviderName -and $_.Level -ge 1 -and $_.Level -le 2 })
-    [pscustomobject]@{ Started = [bool]$starts.Count; FirstStartRecordId = $first; CleanShutdown = [bool]$shutdowns.Count
+    $unexpected = @($after | Where-Object { $_.Id -eq 41 -and $_.ProviderName -eq 'Microsoft-Windows-Kernel-Power' })
+    $beforeFirst = @($after | Where-Object { $null -ne $first -and [long]$_.RecordId -lt $first })
+    [pscustomobject]@{ Started = [bool]$starts.Count; FirstStartRecordId = $first; LastStartRecordId = $last
+        StartCount = $starts.Count; CleanShutdown = [bool]$shutdowns.Count; UnexpectedShutdowns = $unexpected.Count
+        RecordsBeforeFirstStart = $beforeFirst.Count
         DiskErrors = @($disk); Pass = ([bool]$starts.Count -and [bool]$shutdowns.Count -and $disk.Count -eq 0) }
 }
 
@@ -240,4 +252,23 @@ function Invoke-PrerequisiteTests([string[]]$Suites, [string]$LogPath) {
 }
 function Copy-FileWithBackupSemantics([string]$Source, [string]$Destination) { [SnapgeistBootProof.Manifest]::CopyWithBackupSemantics($Source, $Destination) }
 
-Export-ModuleMember -Function Test-IsoHash, New-BootProofVmName, Test-BootProofVmName, Enable-BackupPrivilege, New-FileManifest, Convert-FilesNotToSnapshotEntry, Test-PathExcluded, Get-VssExclusionRules, Compare-FileManifests, Test-BootEvents, Export-FileManifest, Get-PartitionVolumePath, New-OfflineUnattend, Invoke-PrerequisiteTests, Copy-FileWithBackupSemantics
+function Get-GuestShutdownKeystrokes {
+    # VirtualBox's ACPI power button puts this guest into standby (it reports a battery, so Windows treats the
+    # button as sleep). Instead, shut down from inside Windows as a person would: Win+R, then shutdown.exe /s /t 0.
+    # Each step is the VBoxManage "controlvm <vm>" argument tail plus a pause for the guest to react.
+    @(
+        [pscustomobject]@{ Name = 'wake-display'; Args = @('keyboardputscancode', '2a', 'aa'); PauseSeconds = 5 }
+        [pscustomobject]@{ Name = 'open-run-dialog'; Args = @('keyboardputscancode', 'e0', '5b', '13', '93', 'e0', 'db'); PauseSeconds = 5 }
+        [pscustomobject]@{ Name = 'type-command'; Args = @('keyboardputstring', 'shutdown.exe /s /t 0'); PauseSeconds = 3 }
+        [pscustomobject]@{ Name = 'press-enter'; Args = @('keyboardputscancode', '1c', '9c'); PauseSeconds = 2 }
+    )
+}
+
+function Test-DesktopVisible([long[]]$RecentSizes, [long]$MinBytes = 800KB) {
+    # A detailed desktop wallpaper screenshot is about 1.2 MB; the sign-in screen is about 340 KB and black or
+    # plain screens are a few KB. Two consecutive large screenshots mean the desktop is up.
+    $s = @($RecentSizes)
+    if ($s.Count -lt 2) { return $false }
+    ($s[$s.Count - 1] -ge $MinBytes -and $s[$s.Count - 2] -ge $MinBytes)
+}
+Export-ModuleMember -Function Get-GuestShutdownKeystrokes, Test-DesktopVisible, Test-IsoHash, New-BootProofVmName, Test-BootProofVmName, Enable-BackupPrivilege, New-FileManifest, Convert-FilesNotToSnapshotEntry, Test-PathExcluded, Get-VssExclusionRules, Compare-FileManifests, Test-BootEvents, Export-FileManifest, Get-PartitionVolumePath, New-OfflineUnattend, Invoke-PrerequisiteTests, Copy-FileWithBackupSemantics

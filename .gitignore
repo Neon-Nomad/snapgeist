@@ -25,3 +25,6 @@ e2e-whole-disk-sandbox/
 *.vhd
 *.vhdx
 *.iso
+
+# Unsanitized qualification evidence (local only)
+qualification-private/

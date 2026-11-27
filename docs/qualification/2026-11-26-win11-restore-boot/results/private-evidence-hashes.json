@@ -1,0 +1,26 @@
+﻿[
+    {
+        "File":  "source-c-manifest.tsv",
+        "Bytes":  28615937,
+        "Sha256":  "8D3CDEA173BE52B3DA1478E3C3EFAF500C1E34E2EB250F78D3487A2C39876338",
+        "Lines":  154725
+    },
+    {
+        "File":  "restored-c-manifest.tsv",
+        "Bytes":  28615937,
+        "Sha256":  "8D3CDEA173BE52B3DA1478E3C3EFAF500C1E34E2EB250F78D3487A2C39876338",
+        "Lines":  154725
+    },
+    {
+        "File":  "source-esp.img",
+        "Bytes":  104857600,
+        "Sha256":  "33C63F1768030959D8ED48147B08915B9EF9D7F29DB4ED6118A02B73A78786AC",
+        "Lines":  null
+    },
+    {
+        "File":  "restored-esp.img",
+        "Bytes":  104857600,
+        "Sha256":  "33C63F1768030959D8ED48147B08915B9EF9D7F29DB4ED6118A02B73A78786AC",
+        "Lines":  null
+    }
+]

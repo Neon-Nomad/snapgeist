@@ -1,0 +1,7 @@
+PhysicalDrive1: 68719476736 bytes, 4 partitions
+Partition 1: exact copy (Microsoft reserved partition (no file system))
+Partition 2: exact copy (EFI system partition (FAT cannot be shadow-copied; small and rarely written))
+Partition 3: shadow copy of \\?\Volume{c6e32c2f-a1be-4514-be9e-e4856e40e284}\
+Partition 4: shadow copy of \\?\Volume{ba4c05e3-be90-495a-a409-52a3adbc621e}\
+Whole-disk bundle 899d66ac-f07b-4eac-8ca7-74e6480161fe saved (4 partitions, 68719476736 bytes).
+

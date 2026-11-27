@@ -1,0 +1,83 @@
+{
+  "backup_plan": [
+    {
+      "gpt_type_guid": "e3c9e316-0b5c-4db8-817d-f92df00215ae",
+      "length_bytes": 16759808,
+      "method": "RawCopy { reason: \"Microsoft reserved partition (no file system)\" }",
+      "offset_bytes": 17408,
+      "partition_number": 1
+    },
+    {
+      "gpt_type_guid": "c12a7328-f81f-11d2-ba4b-00a0c93ec93b",
+      "length_bytes": 104857600,
+      "method": "RawCopy { reason: \"EFI system partition (FAT cannot be shadow-copied; small and rarely written)\" }",
+      "offset_bytes": 16777216,
+      "partition_number": 2
+    },
+    {
+      "gpt_type_guid": "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7",
+      "length_bytes": 67398270976,
+      "method": "ShadowCopy { volume_guid_path: \"\\\\\\\\?\\\\Volume{c6e32c2f-a1be-4514-be9e-e4856e40e284}\\\\\" }",
+      "offset_bytes": 121634816,
+      "partition_number": 3
+    },
+    {
+      "gpt_type_guid": "de94bba4-06d1-4d40-a16a-bfd50179d6ac",
+      "length_bytes": 1198522368,
+      "method": "ShadowCopy { volume_guid_path: \"\\\\\\\\?\\\\Volume{ba4c05e3-be90-495a-a409-52a3adbc621e}\\\\\" }",
+      "offset_bytes": 67519905792,
+      "partition_number": 4
+    }
+  ],
+  "identity": {
+    "disk_number": 1,
+    "geometry": {
+      "length_bytes": 68719476736,
+      "logical_sector_size": 512
+    },
+    "layout_signature": "1c4578c8-ba89-4a87-a604-833aca16d07c",
+    "partition_style": "GPT",
+    "product": "Virtual Disk",
+    "serial": null,
+    "vendor": "Msft"
+  },
+  "volumes": [
+    {
+      "extents": [
+        {
+          "disk_number": 1,
+          "length_bytes": 67398270976,
+          "offset_bytes": 121634816
+        }
+      ],
+      "filesystem": "NTFS",
+      "guid_path": "\\\\?\\Volume{c6e32c2f-a1be-4514-be9e-e4856e40e284}\\",
+      "mount_points": []
+    },
+    {
+      "extents": [
+        {
+          "disk_number": 1,
+          "length_bytes": 1198522368,
+          "offset_bytes": 67519905792
+        }
+      ],
+      "filesystem": "NTFS",
+      "guid_path": "\\\\?\\Volume{ba4c05e3-be90-495a-a409-52a3adbc621e}\\",
+      "mount_points": []
+    },
+    {
+      "extents": [
+        {
+          "disk_number": 1,
+          "length_bytes": 104857600,
+          "offset_bytes": 16777216
+        }
+      ],
+      "filesystem": "FAT32",
+      "guid_path": "\\\\?\\Volume{ed3edb0f-d49e-4ad4-8367-9a16cad4f0f0}\\",
+      "mount_points": []
+    }
+  ]
+}
+
