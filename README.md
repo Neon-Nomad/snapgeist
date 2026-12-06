@@ -1,42 +1,61 @@
+<a id="readme-top"></a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/readme/banner-dark@2x.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/brand/readme/banner-light@2x.png">
+  <img src="assets/brand/readme/banner-light@2x.png" width="1280" alt="The Chain-Breaker ghost trailing a broken chain and ball, beside the words Snapgeist Backup and Free forever. No ball and chain included.">
+</picture>
+
 # Snapgeist Backup
 
-**Free backup and recovery for Windows.**
+**Windows backup shouldn't be scary. Neither should the price.**
 
-An open-source, chainless, self-verifying disk imaging, cloning and backup suite.
+[![License: Apache-2.0 OR MIT](https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-0A6B96?labelColor=0A1630)](#license)
+[![Platform: Windows](https://img.shields.io/badge/platform-Windows-0A6B96?labelColor=0A1630)](#status)
+[![Engine: Rust](https://img.shields.io/badge/engine-Rust-0A6B96?labelColor=0A1630)](crates)
+[![Status: pre-release](https://img.shields.io/badge/status-pre--release-8A4B00?labelColor=0A1630)](#status)
 
-> Free and open source (Apache-2.0 / MIT), with no subscription, ever.
+> [!WARNING]
+> **Not ready for download yet.** There is no release to install. Snapgeist is still being built and tested, and you should not trust it with data you care about until the first release is published here.
 
-Snapgeist (pronounced "snap-guyst") takes its name from snapshots and poltergeist: a ghost that captures your data while you keep working.
+Snapgeist is free, open-source disk imaging and disaster recovery for Windows PCs. It images the whole disk, and if Windows stops working, it puts the whole system back the way it was.
 
-## Development
+It's built for people who used to get this from Macrium Reflect, AOMEI Backupper or EaseUS Todo Backup and found the free edition discontinued, cut back, or pushing an upgrade. Snapgeist has no paid edition to push you toward. Free forever. No ball and chain included.
 
-This directory is the canonical working copy; an earlier prototype copy elsewhere is a separate legacy copy. See the [working-copy/source-content check](docs/security/source-provenance-2026-11-26.md) for the evidence and Git-history limitations.
+The name is snapshot plus poltergeist (say "snap-guyst"): a ghost that copies your disk while you keep working.
 
-Rust is the sole production engine direction for the desktop and WinPE rescue environment. `apps/server` is a frozen historical Node prototype, not a supported protection service. Its format is incompatible with the Rust format; do not use it for new backups.
+## What it does
 
-From `apps/desktop`, run `npm ci` and `npm run dev` to open the React interface. Its native engine integration is pending; the current interface still expects the historical HTTP service and is not ready to protect a PC.
+Everything in this list is in the code today. Only the item marked *qualified* has passed a full end-to-end test.
 
-Build the native CLI with the toolchain in [native build instructions](docs/testing/native-build.md) (`cargo +stable-x86_64-pc-windows-gnu build -p ad-cli --target x86_64-pc-windows-gnu`). The executable is `target/x86_64-pc-windows-gnu/debug/snapgeist.exe`; an older `target/debug/snapgeist.exe` may be stale:
+- **Whole-disk imaging.** It backs up every partition on the disk, using Windows Volume Shadow Copy so the PC can stay in use.
+- **Encrypted backups.** Repositories are encrypted with XChaCha20-Poly1305, with a key derived from your passphrase by Argon2id. They are deduplicated and compressed with Zstd and checksummed with BLAKE3.
+- **Bare-metal restore**, *qualified in a virtual machine*. A Windows 11 Pro disk was backed up, restored onto a blank disk, booted to a working desktop and shut down cleanly, and all 154,725 files were checked independently. [QUALIFICATION.md](QUALIFICATION.md) has the evidence and lists what was not tested.
+- **Restore refuses unsafe targets.** Before writing, it checks the destination's real size and identity. It won't restore onto a disk that is too small, uses 4K-native sectors, holds the running Windows, or holds your backups.
+
+## Status
+
+| Piece | Where it stands |
+|---|---|
+| Backup and restore engine (Rust) | Working; whole-system restore qualified in a VM |
+| Rescue USB (WinPE) | In qualification testing now |
+| Desktop app | Not started on the native engine yet |
+| Physical hardware, NVMe/RST, BitLocker, 4Kn disks | Not qualified yet |
+
+Planned after the first release: SSD cloning and migration, then the Windows desktop app.
+
+## For developers
+
+You can build the command-line tool from source today. It is for testing on disks you don't mind losing.
 
 ```powershell
-snapgeist --help
-snapgeist init --repo ./backup.adimg --encrypted
-snapgeist backup --repo ./backup.adimg --source ./example.txt
-snapgeist list --repo ./backup.adimg
+cargo +stable-x86_64-pc-windows-gnu build -p ad-cli --target x86_64-pc-windows-gnu
 ```
 
-Set `SNAPGEIST_PASSPHRASE` before using an encrypted native repository. The native CLI also provides `backup-volume`, `backup-disk --disk N`, `list-bundles`, `restore-volume`, `restore-disk` and the read-only `disk-info --disk N`; use each command's `--help` for its arguments. Whole-disk backup uses the disk's real capacity and maps every partition to its own volume; restore checks the destination's real capacity and identity before writing and refuses undersized, 4Kn, OS and repository disks. The elevated virtual-disk acceptance test is `scripts/e2e-whole-disk-vhdx.ps1`. Whole-system recovery is qualified in a virtual machine: a Windows 11 Pro disk was backed up, restored onto a blank disk, booted to a working desktop and shut down cleanly, and all 154,725 files were independently verified. See [QUALIFICATION.md](QUALIFICATION.md) for the evidence and the limits of what was tested. Native disk commands require Windows and appropriate privileges. Native recovery is still under development and needs end-to-end validation before use with important data.
-
-`SNAPGEIST_REPO` selects the server or MCP repository. The legacy `ANCHORDISK_REPO` (server), `OPENREFLECT_REPO` (MCP), and `ANCHORDISK_PASSPHRASE` (CLI) variables remain fallback options. Backup formats and the Node engine's legacy demo encryption default are unchanged by the rename. That shared demo default is unsuitable for private backups.
-
-## Current Status & Honesty Note
-
-- **Historical prototype evidence**: Five Node file backup tests pass, covering later-snapshot restore after deletion, a simulated interruption, corruption, wrong passphrase and anomaly detection. This service is frozen as reference only.
-- **Native code present**: Rust repository storage using BLAKE3, Zstd, Argon2id and XChaCha20-Poly1305; Windows VSS allocation-aware volume backup; GPT and whole-disk backup/restore. These are implementation foundations, not verified release guarantees.
-- **Qualified (2026-11-26)**: Whole-system backup and restore of Windows 11 Pro in a VirtualBox VM (SATA, 512-byte sectors, GPT, no BitLocker), with boot to desktop, clean shutdown and independent file verification. Physical hardware, NVMe/RST, BitLocker and 4Kn are not yet qualified. See [QUALIFICATION.md](QUALIFICATION.md).
-- **Next milestone**: The WinPE rescue environment, so a PC that will not start can be recovered. Then SSD cloning and migration, followed by the Windows-native desktop application.
-- **Evidence and gaps**: See [readiness assessment](docs/readiness-assessment.md) and the [shared-engine design draft](docs/superpowers/specs/2026-11-26-shared-engine-design.md). Neither the desktop nor rescue workflow is release-ready.
+See [docs/development.md](docs/development.md) for the toolchain, the CLI commands and notes on the older prototype code in this repository.
 
 ## License
 
-Licensed under either [Apache License, Version 2.0](LICENSE-APACHE) or [MIT License](LICENSE-MIT) at your option.
+Dual-licensed under [Apache-2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT), at your option.
+
+<p align="right"><a href="#readme-top">back to top</a></p>

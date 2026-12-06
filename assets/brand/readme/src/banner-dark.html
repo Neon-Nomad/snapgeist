@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Snapgeist Backup README banner (dark)</title>
+<!-- 1280 x 420 README hero. Export: render-all.ps1.
+     Alignment rule: the ball's lowest point sits on the baseline of "No ball and chain included." (the ghost rises away
+     from the ball it left on the line); group bottom-aligned 40 px above the edge, centred horizontally; text left-aligned;
+     wordmark set to the same measure as the longest slogan line; 72 px gutter (>= mascot clear space of ~67 px). -->
+<link rel="stylesheet" href="brand.css">
+<style>
+ .art{width:1280px;height:420px;gap:72px;align-items:flex-end;padding-bottom:40px}
+ .mascot{width:265px;height:340px}            /* 722 master units -> 340 px (scale 0.471); ball bottom sits 13 px above the box bottom */
+ .wordmark{font-size:101px}                    /* cap height 68.7 px = 5.4% of width; same measure as slogan line 2 */
+ .words{margin-bottom:-1.4px}                  /* measured: puts the slogan baseline on the ball bottom (366.8 px) */
+ .slogan{font-size:66px;margin-top:28px}       /* cap height 44.9 px = 3.5% of width (12.6 px at 360 px display) */
+</style></head>
+<body class="dark">
+ <main class="art">
+  <svg class="mascot" viewBox="232 158 562 722" role="img" aria-label="The Chain-Breaker ghost trailing a broken chain and ball" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <!-- Separation on navy: a flat 6-unit keyline in line-400d (#6C7FA6, 4.46:1 on navy) traced from the figure alpha. No blur, no glow; the master is untouched. -->
+    <filter id="keyline" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+     <feMorphology in="SourceAlpha" operator="dilate" radius="6" result="grown"/>
+     <feFlood flood-color="#6C7FA6"/><feComposite in2="grown" operator="in" result="line"/>
+     <feMerge><feMergeNode in="line"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+   </defs>
+   <image href="../../masters/chain-breaker-full.svg" x="0" y="0" width="1024" height="1024" filter="url(#keyline)"/>
+  </svg>
+  <div class="words">
+   <h1 class="wordmark">Snapgeist Backup</h1>
+   <p class="slogan">Free forever.<br>No ball and chain included.</p>
+  </div>
+ </main>
+<script>/* font check for render-all.ps1 (dump-dom): records which faces actually loaded */
+document.fonts.ready.then(()=>{document.documentElement.dataset.fonts=[...document.fonts].map(f=>f.family+":"+f.status).join(",")+";gabarito800="+document.fonts.check("800 92px Gabarito")+";atkinson400="+document.fonts.check("400 30px \"Atkinson Hyperlegible Next\"")});</script>
+</body></html>

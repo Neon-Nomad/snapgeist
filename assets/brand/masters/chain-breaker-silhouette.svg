@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Snapgeist Chain-Breaker silhouette (small sizes, no chain)</title>
+  <!-- Traced from the owner's simplified icon drawing (chain_breaker_simplified_icon_png.png).
+       Drawn in that drawing's 1024 frame, then scaled 1.29x about the centre so the ghost fills ~85% of the square.
+       Outline is 28 units (owner drawing: ~20) for small-size legibility. No folds, no chain, no glow. -->
+  <g id="ghost" transform="translate(512 512) scale(1.29) translate(-511 -513.5)">
+    <g id="body">
+      <path d="M511,186 C654,186 770,313 770,470 L771,600 C772,640 782,690 810,729 C728,800 622,841 511,841 C400,841 296,800 212,729 C240,690 250,640 251,600 L252,470 C252,313 368,186 511,186 Z" fill="#FFFFFF" stroke="#22324C" stroke-width="28" stroke-linejoin="round"/>
+    </g>
+    <g id="face">
+      <g id="brows" fill="#22324C">
+        <path d="M360,377 C370,358 410,348 442,372 C445,380 440,386 433,383 C413,369 386,367 368,382 C362,385 357,382 360,377 Z"/>
+        <path d="M664,377 C654,358 614,348 582,372 C579,380 584,386 591,383 C611,369 638,367 656,382 C662,385 667,382 664,377 Z"/>
+      </g>
+      <g id="eyes" fill="#1F304E">
+        <path d="M325,411 C360,406 405,406 425,411 C440,420 465,465 475,515 C477,530 472,535 462,535 C430,537 395,532 375,522 C343,508 322,478 318,440 C316,420 316,412 325,411 Z"/>
+        <path d="M699,411 C664,406 619,406 599,411 C584,420 559,465 549,515 C547,530 552,535 562,535 C594,537 629,532 649,522 C681,508 702,478 706,440 C708,420 708,412 699,411 Z"/>
+      </g>
+      <g id="irises" fill="#59EDF7">
+        <ellipse cx="411.5" cy="473.5" rx="22.6" ry="37"/>
+        <ellipse cx="612.5" cy="473.5" rx="22.6" ry="37"/>
+      </g>
+      <path id="smile" fill="none" stroke="#22324C" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" d="M445,572 C432,575 421,582 420,592 M430,590 C470,618 555,620 598,588"/>
+    </g>
+  </g>
+</svg>

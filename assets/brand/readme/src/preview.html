@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Banner preview sheet</title>
+<!-- preview.html?img=../banner-dark.png : the image at 830 px and 360 px on GitHub dark (#0d1117) and light (#ffffff). -->
+<style>
+ html,body{margin:0;font:13px/1.4 system-ui,sans-serif}
+ .row{display:flex;align-items:flex-start;gap:40px;padding:32px 40px}
+ .dark{background:#0d1117;color:#8b949e}.light{background:#ffffff;color:#57606a}
+ figure{margin:0} img{display:block} figcaption{margin-top:8px;max-width:260px}
+</style></head><body>
+<script>
+const q=new URLSearchParams(location.search), img=q.get('img'), round=q.get('round')==='1';
+const sizes=(q.get('w')||'830,360').split(',').map(Number);
+for(const [cls,label] of [['dark','GitHub dark #0d1117'],['light','GitHub light #ffffff']]){
+  const r=document.createElement('div'); r.className='row '+cls;
+  for(const w of sizes){ r.insertAdjacentHTML('beforeend',`<figure><img src="${img}" width="${w}" style="${round?'border-radius:50%':''}"><figcaption>${img.split('/').pop()} at ${w} px on ${label}</figcaption></figure>`); }
+  document.body.appendChild(r);
+}
+</script></body></html>

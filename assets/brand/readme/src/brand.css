@@ -1,0 +1,16 @@
+/* Snapgeist marketing tokens (snapgeist-design/references/tokens.md). Do not add colors that are not listed there. */
+@import url("fonts.css");
+:root{
+  --navy-900:#0A1630; --navy-800:#13244A; --white-50:#F4F8FF; --blue-400:#1EC8FF; --blue-700:#0A6B96;
+  --fog-300:#A8B7D4; --ink-500:#45546F; --line-400d:#6C7FA6;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow:hidden}
+.dark {--ground:var(--navy-900);--ink:var(--white-50);--ink-2:var(--fog-300)}
+.light{--ground:var(--white-50);--ink:var(--navy-900);--ink-2:var(--ink-500)}
+.art{position:relative;background:var(--ground);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.mascot{flex:none;display:block}
+.words{flex:none}
+.wordmark{margin:0;font-family:Gabarito,"Atkinson Hyperlegible Next",system-ui,sans-serif;font-weight:800;line-height:1;letter-spacing:-0.02em;color:var(--ink)}
+.slogan{margin:0;font-family:Gabarito,"Atkinson Hyperlegible Next",system-ui,sans-serif;font-weight:600;line-height:1.1;letter-spacing:-0.01em;color:var(--ink-2)}
+.descriptor{margin:0;font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif;font-weight:400;line-height:1.3;color:var(--ink-2)}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Snapgeist Backup social preview</title>
+<!-- 1280 x 640 GitHub social preview, dark treatment. Everything inside a 64 px safe margin. Export: render-all.ps1.
+     Same alignment rule as the banners: the ball's lowest point sits on the last text baseline (the descriptor here). -->
+<link rel="stylesheet" href="brand.css">
+<style>
+ .art{width:1280px;height:640px;gap:72px;align-items:flex-end;padding-bottom:102px}
+ .words{margin-bottom:4.4px}                    /* measured: descriptor baseline onto the ball bottom (520.6 px) */
+ .mascot{width:350px;height:450px}             /* scale 0.623; head top at 95 px; clear space 88 px */
+ .wordmark{font-size:86px}                     /* measured: same measure as slogan line 2 (~654 px) */
+ .slogan{font-size:56px;margin-top:24px}       /* surfaces.md: 56 px minimum for social */
+ .descriptor{font-size:40px;margin-top:32px}   /* 12.5 px when the card shows at 400 px (12 px floor) */
+</style></head>
+<body class="dark">
+ <main class="art">
+  <svg class="mascot" viewBox="232 158 562 722" role="img" aria-label="The Chain-Breaker ghost trailing a broken chain and ball" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <!-- Separation on navy: a flat 6-unit keyline in line-400d (#6C7FA6, 4.46:1 on navy) traced from the figure alpha. No blur, no glow; the master is untouched. -->
+    <filter id="keyline" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+     <feMorphology in="SourceAlpha" operator="dilate" radius="6" result="grown"/>
+     <feFlood flood-color="#6C7FA6"/><feComposite in2="grown" operator="in" result="line"/>
+     <feMerge><feMergeNode in="line"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+   </defs>
+   <image href="../../masters/chain-breaker-full.svg" x="0" y="0" width="1024" height="1024" filter="url(#keyline)"/>
+  </svg>
+  <div class="words">
+   <h1 class="wordmark">Snapgeist Backup</h1>
+   <p class="slogan">Free forever.<br>No ball and chain included.</p>
+   <p class="descriptor">Free backup and recovery for Windows.</p>
+  </div>
+ </main>
+<script>/* font check for render-all.ps1 (dump-dom): records which faces actually loaded */
+document.fonts.ready.then(()=>{document.documentElement.dataset.fonts=[...document.fonts].map(f=>f.family+":"+f.status).join(",")+";gabarito800="+document.fonts.check("800 92px Gabarito")+";atkinson400="+document.fonts.check("400 30px \"Atkinson Hyperlegible Next\"")});</script>
+</body></html>

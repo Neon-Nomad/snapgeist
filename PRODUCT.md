@@ -36,7 +36,7 @@ Full visual identity and marketing guidelines: [BRAND.md](BRAND.md).
 | Descriptive product name | **Snapgeist Backup**: the everyday name in window and installer titles, store listings and the website title |
 | Product descriptor | **Free backup and recovery for Windows.** |
 | GitHub repository description | **Free, open-source backup and recovery for Windows.** |
-| Primary marketing slogan | **Free forever. No chains attached.** |
+| Primary marketing slogan | **Free forever. No ball and chain included.** (changed 2026-12-06, see BRAND.md) |
 | Secondary tagline | **Remember me.** Retained for possible marketing use; not required in logos or product lockups |
 | Official mascot | The Chain-Breaker ghost. No secondary mascot. |
 

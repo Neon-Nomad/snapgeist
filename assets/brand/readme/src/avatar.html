@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Snapgeist Backup avatar</title>
+<!-- 500 x 500 GitHub avatar. Silhouette master (no chain) on navy-900. GitHub crops round: the whole ghost sits inside
+     a circle of radius 0.80 x 250 px, so nothing is clipped by the crop. Export: render-all.ps1. -->
+<link rel="stylesheet" href="brand.css">
+<style>
+ .art{width:500px;height:500px}
+ /* master ghost (incl. stroke) reaches ~490 of 512 units from centre at the hem corners; 0.80 x 250 / (490/512 x 500/1024) */
+ .mascot{width:418px;height:418px}
+</style></head>
+<body class="dark">
+ <main class="art">
+  <img class="mascot" src="../../masters/chain-breaker-silhouette.svg" alt="The Chain-Breaker ghost">
+ </main>
+<script>/* font check for render-all.ps1 (dump-dom): records which faces actually loaded */
+document.fonts.ready.then(()=>{document.documentElement.dataset.fonts=[...document.fonts].map(f=>f.family+":"+f.status).join(",")+";gabarito800="+document.fonts.check("800 92px Gabarito")+";atkinson400="+document.fonts.check("400 30px \"Atkinson Hyperlegible Next\"")});</script>
+</body></html>

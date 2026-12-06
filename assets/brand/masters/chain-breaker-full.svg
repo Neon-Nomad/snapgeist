@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Snapgeist Chain-Breaker</title>
+  <defs>
+    <style>
+      .ol{fill:none;stroke:#22324C;stroke-width:12;stroke-linejoin:round;stroke-linecap:round}
+      .ink{fill:#22324C}
+      .sheet{fill:#FFFFFF}
+      .shade{fill:#D0D9E2}
+      .fold{fill:none;stroke:#9AA3B1;stroke-width:4.5;stroke-linejoin:round;stroke-linecap:round}
+      .brow{fill:#8A96A4}
+      .eye{fill:#1F304E}
+      .iris{fill:#59EDF7}
+      .lk{fill:none;stroke:#22324C;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}
+      .lb{fill:none;stroke:#22324C;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+      .ls{fill:none;stroke:#4F6688;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+      .lh{fill:none;stroke:#9AD8F2;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+      .ball{fill:#415881}
+      .collar{fill:#30415D}
+      .face2{fill:#3A5070}
+      .seam{fill:none;stroke:#22324C;stroke-width:4.5;stroke-linejoin:round;stroke-linecap:round}
+      .glow{fill:#59EDF7}
+      .cy{fill:none;stroke:#59EDF7;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+      .hl{fill:#9AD8F2}
+      .rim{fill:none;stroke:#9AD8F2;stroke-width:4;stroke-linecap:round}
+      .rim2{fill:none;stroke:#6F9CC0;stroke-width:2.5;stroke-linecap:round}
+    </style>
+    <path id="sheet-shape" d="M540,176 C615,174 673,227 685,300 C692,350 690,390 686,420 C680,490 659,568 627,635 C600,651 545,650 505,644 C480,644 455,662 420,666 C390,667 345,661 328,650 C320,643 320,640 324,636 C301,630 279,619 273,603 C269,590 286,575 301,563 C296,540 271,505 250,476 C300,467 351,451 372,426 C391,402 395,362 402,330 C412,250 448,181 540,176 Z"/>
+    <clipPath id="sheet-clip"><use href="#sheet-shape" xlink:href="#sheet-shape"/></clipPath>
+    <clipPath id="ball-clip"><circle cx="707" cy="780" r="68.5"/></clipPath>
+  </defs>
+
+  <g id="chain">
+    <g id="chain-upper">
+      <ellipse class="lk" cx="539" cy="652" rx="16.5" ry="19" transform="rotate(8 539 652)"/>
+      <path class="ls" d="M528,644 C526,654 527,664 530,670 M556,636 C559,648 559,662 555,672"/>
+      <path class="lb" d="M536,663 L528,695"/><path class="lh" d="M536,665 L529,692"/>
+      <ellipse class="lk" cx="523.5" cy="706" rx="16.5" ry="21" transform="rotate(22 523.5 706)"/>
+      <path class="ls" d="M545,691 C546,703 544,716 539,725"/><path class="lh" d="M520,684 C513,694 508,706 506,716"/>
+      <path class="lb" d="M520,719 L502,746"/><path class="lh" d="M519,721 L503,744"/>
+      <path class="lb" d="M482,741 L501,732"/><path class="lh" d="M485,740 L498,734"/>
+      <path class="lb" d="M497,768 L518,743"/><path class="ls" d="M505,763 L514,749"/>
+      <path class="lk" style="stroke-width:17" d="M470,754 C460,755 453,762 453,772 C453,782 461,787 481,783"/>
+      <path class="ls" d="M459,776 C461,781 467,783 476,782"/><path class="lh" d="M456,768 C457,763 460,760 465,759"/>
+    </g>
+    <g id="chain-lower">
+      <path class="lk" style="stroke-width:20" d="M540,840 L566,857.5 L588,853"/><path class="ls" style="stroke-width:6" d="M546,840 L565,852 L583,850"/>
+      <path class="lk" d="M557,806 L586,828"/><path class="ls" d="M559,815 L578,829"/><path class="lh" d="M561,811 L581,824"/>
+      <path class="lk" d="M590,827 L620,808"/><path class="ls" d="M598,828 L617,816"/><path class="lh" d="M595,822 L615,810"/>
+      <path class="ink" fill-rule="evenodd" d="M643.1,819.5 A27,17 -35 1 1 598.9,850.5 A27,17 -35 1 1 643.1,819.5 Z M624.7,825 A7,5 -35 1 0 613.3,833 A7,5 -35 1 0 624.7,825 Z"/>
+      <path class="ls" d="M601,849 C613,855 631,849 639,839 M637,817 C643,825 641,837 635,843"/>
+      <path class="lb" d="M567,834 L607,835"/><path class="lh" style="stroke-width:4" d="M568,833 L605,833"/>
+      <path class="lb" d="M636,806 L646,822"/><path class="lh" d="M638,809 L644,819"/>
+    </g>
+  </g>
+
+  <g id="ball">
+    <circle class="collar" cx="707" cy="780" r="68.5"/>
+    <g clip-path="url(#ball-clip)">
+      <path class="ball" d="M641,806 C620,740 670,700 720,708 C735,711 739,716 741,722 C748,740 746,760 742,772 C725,790 712,805 697,812 C680,815 660,812 641,806 Z"/>
+      <path class="face2" d="M742,772 L757,787 L720,828 L697,812 C712,805 725,790 742,772 Z"/>
+      <path class="face2" d="M643,810 C665,816 685,816 697,813 L719,829 L714,850 C688,846 662,834 643,810 Z"/>
+      <path class="glow" d="M699,811 C712,797 726,786 742,776 C740,792 722,808 705,816 Z"/>
+    </g>
+    <path class="rim" style="stroke-width:5" d="M650,804 A62,62 0 0 1 723,720"/>
+    <path class="rim2" d="M747,729 C753,745 753,758 749,768"/>
+    <path class="seam" d="M741,722 C748,740 746,760 742,772 C725,790 712,805 697,812 C680,815 660,812 641,806 M742,772 L757,787 L775,790 M757,787 L720,828 L697,812 M720,828 L715,850"/>
+    <path class="cy" d="M767,791 C760,795 757,800 754,806 C750,815 742,822 730,826 C724,828 720,832 717,842"/>
+    <ellipse class="hl" cx="682.5" cy="742.5" rx="15.5" ry="9.5" transform="rotate(-28 682.5 742.5)"/>
+    <ellipse class="hl" cx="708.5" cy="731.5" rx="6" ry="3.7" transform="rotate(-5 708.5 731.5)"/>
+    <ellipse class="hl" cx="663.5" cy="761.5" rx="3.3" ry="5.5" transform="rotate(15 663.5 761.5)"/>
+    <circle class="ol" cx="707" cy="780" r="68.5" style="stroke-width:7"/>
+  </g>
+
+  <g id="body">
+    <g id="nub">
+      <path class="sheet" d="M686,418 C704,445 724,490 731,527 C734,546 721,556 707,551 C694,545 682,533 668,525 Z"/>
+      <path class="shade" d="M678,486 C694,503 707,523 714,545 C704,547 689,537 672,526 Z"/>
+      <path class="ol" d="M688,416 C704,445 724,490 731,527 C734,546 721,556 707,551 C694,545 682,533 668,525"/>
+    </g>
+    <use href="#sheet-shape" xlink:href="#sheet-shape" class="sheet"/>
+    <g id="shading" clip-path="url(#sheet-clip)">
+      <path class="shade" d="M530,170 C485,182 463,210 453,240 C442,280 437,320 434,345 C430,390 420,430 400,458 L389,465 C362,503 333,533 300,561 L200,600 L200,160 Z"/>
+      <path class="shade" d="M428,478 L288,620 L270,640 L330,700 L430,700 C405,662 393,640 393,605 C395,560 405,520 428,478 Z"/>
+      <path class="shade" d="M317,594 C350,605 380,625 420,629 C445,630 470,625 500,612 C512,604 522,598 530,595 L520,680 L300,690 Z"/>
+      <path class="sheet" d="M396,612 C393,640 405,660 432,670 L438,670 C444,655 447,640 449,627 C430,630 410,628 396,612 Z"/>
+      <path class="shade" d="M678,415 C662,470 642,530 622,572 C610,598 598,614 590,622 L640,650 L720,400 Z"/>
+    </g>
+    <g id="folds" clip-path="url(#sheet-clip)">
+      <path class="fold" d="M405,352 L491,458 C490,530 465,610 437,665"/>
+      <path class="fold" d="M375,424 C352,462 312,492 278,506"/>
+      <path class="fold" d="M284,479 L303,498 C314,510 320,525 318,545 L317,594 C350,605 380,625 420,629 C445,630 470,625 500,612 C515,600 525,594 536,592 C555,586 585,583 601,590 C615,597 628,605 634,612"/>
+      <path class="fold" d="M676,418 L633,458 L630,480 C625,530 615,565 601,590"/>
+      <path class="fold" d="M536,592 C520,605 505,620 492,642"/>
+    </g>
+    <path id="underside" class="ink" d="M490,642 C520,623 560,611 590,615 C610,619 622,628 631,635 L628,647 C600,650 545,648 495,643 Z"/>
+    <path class="ink" d="M389,465 C362,503 333,533 300,561 L310,570 C341,539 371,503 389,465 Z"/>
+    <path class="ink" d="M430,476 C414,530 368,590 320,636 L333,641 C379,595 421,535 430,476 Z"/>
+    <use href="#sheet-shape" xlink:href="#sheet-shape" class="ol"/>
+  </g>
+
+  <g id="face">
+    <path class="brow" d="M493,272 C500,261 522,255 538,268 C536,272 532,273 528,271 C518,264 506,265 498,274 Z"/>
+    <path class="brow" d="M612,275 C620,263 640,260 651,271 C647,274 642,273 637,270 C628,266 620,268 615,277 Z"/>
+    <path class="eye" d="M472,286 C490,282 512,281 522,286 C541,296 553,325 555,350 Q555,355 549,355 C525,357 500,355 488,345 C474,332 468,312 467,295 Q467,288 472,286 Z"/>
+    <path class="eye" d="M664,289 C645,287 628,287 619,291 C605,300 599,325 599,350 Q599,356 605,356 C625,356 645,352 655,343 C664,332 667,315 668,297 Q668,290 664,289 Z"/>
+    <ellipse class="iris" cx="519" cy="320" rx="13" ry="20"/>
+    <ellipse class="iris" cx="627" cy="322" rx="12" ry="19"/>
+    <path class="ol" style="stroke-width:6.5" d="M533,371 L519,382 M522,382 C545,401 585,409 616,388"/>
+  </g>
+</svg>
